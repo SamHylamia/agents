@@ -1,0 +1,59 @@
+# Shared helpers. Sourced by install.sh and update.sh.
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SKILLS_DIR="$REPO_ROOT/skills"
+SOURCES_FILE="$REPO_ROOT/sources.toml"
+
+if [ -t 1 ]; then
+  C_DIM=$'\033[2m'; C_RED=$'\033[31m'; C_GRN=$'\033[32m'
+  C_YEL=$'\033[33m'; C_BLD=$'\033[1m'; C_OFF=$'\033[0m'
+else
+  C_DIM=; C_RED=; C_GRN=; C_YEL=; C_BLD=; C_OFF=
+fi
+
+die()  { printf '%serror:%s %s\n' "$C_RED" "$C_OFF" "$*" >&2; exit 1; }
+warn() { printf '%swarning:%s %s\n' "$C_YEL" "$C_OFF" "$*" >&2; }
+
+# All skill directory names under skills/.
+all_skills() {
+  [ -d "$SKILLS_DIR" ] || return 0
+  for d in "$SKILLS_DIR"/*/; do
+    [ -f "${d}SKILL.md" ] || continue
+    basename "$d"
+  done
+}
+
+# Read one key from a sources.toml section: source_field <section> <key>
+source_field() {
+  [ -f "$SOURCES_FILE" ] || return 0
+  awk -v want="$1" -v key="$2" '
+    /^[ \t]*#/ { next }
+    /^[ \t]*\[/ {
+      s = $0
+      sub(/^[ \t]*\[[ \t]*/, "", s); sub(/[ \t]*\][ \t]*$/, "", s)
+      section = s; next
+    }
+    section == want && index($0, "=") {
+      k = $0; sub(/=.*/, "", k); gsub(/[ \t]/, "", k)
+      if (k != key) next
+      v = $0; sub(/^[^=]*=[ \t]*/, "", v)
+      sub(/[ \t]*$/, "", v); gsub(/^"|"$/, "", v)
+      print v; exit
+    }
+  ' "$SOURCES_FILE"
+}
+
+# Resolve requested names, defaulting to every skill. Validates each exists.
+resolve_skills() {
+  local names=("$@") out=()
+  if [ ${#names[@]} -eq 0 ]; then
+    mapfile -t out < <(all_skills)
+    [ ${#out[@]} -gt 0 ] || die "no skills found in $SKILLS_DIR"
+  else
+    for n in "${names[@]}"; do
+      [ -f "$SKILLS_DIR/$n/SKILL.md" ] || die "unknown skill '$n' (no skills/$n/SKILL.md)"
+      out+=("$n")
+    done
+  fi
+  printf '%s\n' "${out[@]}"
+}
