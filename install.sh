@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Link skills into the places Claude Code, GitHub Copilot, and oh-my-pi read from.
+# Link AGENTS.md and skills into the places Claude Code, GitHub Copilot, and
+# oh-my-pi read from.
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib/common.sh"
 
@@ -9,15 +10,20 @@ DRY=0
 UNINSTALL=0
 DUPLICATE=0
 UPDATE=0
+DO_SKILLS=1
+DO_AGENTS=1
 
 usage() {
   cat <<'EOF'
 usage: install.sh [options] [skill...]
 
-With no skill names, installs every skill under skills/.
+With no skill names, installs AGENTS.md and every skill under skills/.
+Naming skills installs only those, leaving AGENTS.md alone.
 
 options:
   --update, -u     fast-forward this checkout from origin before installing
+  --agents-only    install AGENTS.md, no skills
+  --skills-only    install skills, leave AGENTS.md alone
   --project PATH   install into a project repo instead of your home directory
   --duplicate      project mode: write two real copies instead of a symlink
   --uninstall      remove what a matching install would have created
@@ -26,13 +32,18 @@ options:
   --help, -h       this text
 
 global targets (default):
-  ~/.claude/skills     Claude Code
-  ~/.copilot/skills    GitHub Copilot CLI and VS Code
-  ~/.agents/skills     oh-my-pi, and Copilot as a second source
+  ~/.claude/CLAUDE.md                   Claude Code       <- AGENTS.md
+  ~/.copilot/copilot-instructions.md    Copilot           <- AGENTS.md
+  ~/.agents/AGENTS.md                   oh-my-pi          <- AGENTS.md
+  ~/.claude/skills                      Claude Code
+  ~/.copilot/skills                     Copilot
+  ~/.agents/skills                      oh-my-pi, Copilot
 
 project targets (--project):
   <proj>/.github/skills/<name>/   real files, committed
   <proj>/.claude/skills/<name>    relative symlink to the above
+
+AGENTS.md is personal, so project mode never writes it.
 EOF
 }
 
@@ -40,6 +51,8 @@ args=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --update|-u) UPDATE=1; shift ;;
+    --agents-only) DO_SKILLS=0; shift ;;
+    --skills-only) DO_AGENTS=0; shift ;;
     --project)   PROJECT="${2:-}"; MODE=project; [ -n "$PROJECT" ] || die "--project needs a path"; shift 2 ;;
     --duplicate) DUPLICATE=1; shift ;;
     --uninstall) UNINSTALL=1; shift ;;
@@ -50,6 +63,11 @@ while [ $# -gt 0 ]; do
     *)           args+=("$1"); shift ;;
   esac
 done
+
+[ "$DO_SKILLS" -eq 1 ] || [ "$DO_AGENTS" -eq 1 ] || die "--agents-only and --skills-only cancel each other out"
+
+# Naming skills is a request for those skills, not for the instruction file.
+[ ${#args[@]} -eq 0 ] || DO_AGENTS=0
 
 # Never discard local edits: this checkout is also where skills get authored.
 update_checkout() {
@@ -79,34 +97,52 @@ update_checkout() {
 
 [ "$UPDATE" -eq 0 ] || update_checkout
 
-mapfile -t SKILLS < <(resolve_skills "${args[@]+"${args[@]}"}")
+SKILLS=()
+if [ "$DO_SKILLS" -eq 1 ]; then
+  mapfile -t SKILLS < <(resolve_skills "${args[@]+"${args[@]}"}")
+fi
 
 run() {
   if [ "$DRY" -eq 1 ]; then printf '%s  would: %s%s\n' "$C_DIM" "$*" "$C_OFF"; else "$@"; fi
 }
 
-# Copilot honours XDG_CONFIG_HOME, the others do not.
-copilot_root="${XDG_CONFIG_HOME:+$XDG_CONFIG_HOME/copilot}"
-copilot_root="${copilot_root:-$HOME/.copilot}"
+copilot_root="$(copilot_home)"
 
-# link_skill <target-dir> <skill> <link-target>
-link_skill() {
-  local dir="$1" name="$2" src="$3"
-  local dest="$dir/$name"
+# True when <dest> is a symlink this repo may take over: it already points at
+# <src>, or it resolves inside this checkout, or it dangles. A dangling link is
+# what a renamed or moved clone leaves behind, so claiming it is the point. A
+# live link to anything else is somebody else's, and we leave it alone.
+replaceable() {
+  local dest="$1" src="${2:-}" target
+  [ -L "$dest" ] || return 1
+  [ "$(readlink "$dest")" != "$src" ] || return 0
+  [ -e "$dest" ] || return 0
+  target="$(readlink -f "$dest" 2>/dev/null)" || return 1
+  case "$target" in "$REPO_ROOT"/*) return 0 ;; *) return 1 ;; esac
+}
+
+# link_path <dest> <src>
+link_path() {
+  local dest="$1" src="$2"
 
   if [ "$UNINSTALL" -eq 1 ]; then
-    if [ -L "$dest" ]; then
-      run rm "$dest"; printf '  %sremoved%s  %s\n' "$C_GRN" "$C_OFF" "$dest"
+    if replaceable "$dest" "$src"; then
+      run rm "$dest"; printf '  %sremoved%s   %s\n' "$C_GRN" "$C_OFF" "$dest"
+    elif [ -L "$dest" ]; then
+      warn "$dest points somewhere else, leaving it alone"
     elif [ -e "$dest" ]; then
       warn "$dest is not a symlink, leaving it alone"
     fi
     return
   fi
 
-  run mkdir -p "$dir"
+  run mkdir -p "$(dirname "$dest")"
   if [ -L "$dest" ]; then
     if [ "$(readlink "$dest")" = "$src" ]; then
       printf '  %sok%s        %s\n' "$C_DIM" "$C_OFF" "$dest"; return
+    fi
+    if ! replaceable "$dest" "$src"; then
+      warn "$dest points somewhere else, skipping"; return
     fi
     run rm "$dest"
   elif [ -e "$dest" ]; then
@@ -116,13 +152,22 @@ link_skill() {
   printf '  %slinked%s    %s %s->%s %s\n' "$C_GRN" "$C_OFF" "$dest" "$C_DIM" "$C_OFF" "$src"
 }
 
+# Each agent reads a different filename, so the same AGENTS.md gets three names.
+install_agents_md() {
+  [ -f "$AGENTS_FILE" ] || die "no AGENTS.md in $REPO_ROOT"
+  printf '%sAGENTS.md%s\n' "$C_BLD" "$C_OFF"
+  link_path "$HOME/.claude/CLAUDE.md"                "$AGENTS_FILE"
+  link_path "$copilot_root/copilot-instructions.md"  "$AGENTS_FILE"
+  link_path "$HOME/.agents/AGENTS.md"                "$AGENTS_FILE"
+}
+
 install_global() {
   local name="$1"
   local src="$SKILLS_DIR/$name"
   printf '%s%s%s\n' "$C_BLD" "$name" "$C_OFF"
-  link_skill "$HOME/.claude/skills"  "$name" "$src"
-  link_skill "$copilot_root/skills"  "$name" "$src"
-  link_skill "$HOME/.agents/skills"  "$name" "$src"
+  link_path "$HOME/.claude/skills/$name"  "$src"
+  link_path "$copilot_root/skills/$name"  "$src"
+  link_path "$HOME/.agents/skills/$name"  "$src"
 }
 
 install_project() {
@@ -135,7 +180,7 @@ install_project() {
   if [ "$UNINSTALL" -eq 1 ]; then
     for p in "$gh" "$cc"; do
       [ -e "$p" ] || [ -L "$p" ] || continue
-      run rm -rf "$p"; printf '  %sremoved%s  %s\n' "$C_GRN" "$C_OFF" "$p"
+      run rm -rf "$p"; printf '  %sremoved%s   %s\n' "$C_GRN" "$C_OFF" "$p"
     done
     return
   fi
@@ -161,10 +206,15 @@ if [ "$MODE" = project ]; then
   [ -d "$PROJECT" ] || die "no such directory: $PROJECT"
   PROJECT="$(cd "$PROJECT" && pwd)"
   printf 'project %s\n\n' "$PROJECT"
+  if [ "$DO_SKILLS" -eq 0 ]; then
+    die "AGENTS.md is personal, so --agents-only has nothing to do in project mode"
+  fi
+  [ "$DO_AGENTS" -eq 0 ] || printf '%sAGENTS.md is personal, skipping it here.%s\n\n' "$C_DIM" "$C_OFF"
   for s in "${SKILLS[@]}"; do install_project "$s"; done
   [ "$UNINSTALL" -eq 1 ] || printf '\n%sCommit .github/skills and .claude/skills so teammates get them.%s\n' "$C_DIM" "$C_OFF"
 else
   printf 'global\n\n'
-  for s in "${SKILLS[@]}"; do install_global "$s"; done
+  [ "$DO_AGENTS" -eq 0 ] || install_agents_md
+  for s in "${SKILLS[@]+"${SKILLS[@]}"}"; do install_global "$s"; done
   [ "$UNINSTALL" -eq 1 ] || printf '\n%sRestart Copilot CLI and oh-my-pi to pick these up. Claude Code reloads on its own.%s\n' "$C_DIM" "$C_OFF"
 fi

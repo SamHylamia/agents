@@ -1,13 +1,16 @@
-# agent-skills
+# agents
 
-Skills I collect for my workflow, in one place, readable by Claude Code, GitHub Copilot
-(CLI and VS Code), and oh-my-pi.
+My coding-agent configuration in one place, readable by Claude Code, GitHub Copilot
+(CLI and VS Code), and oh-my-pi. Two things live here:
 
-Each skill is a directory under `skills/` holding a `SKILL.md`. That layout is not a
-preference. oh-my-pi discovers skills exactly one level under a `skills/` root and ignores
-anything nested deeper, so skills stay flat here with no category folders.
+- `AGENTS.md`, the personal instruction file every agent gets.
+- `skills/`, one directory per skill, each holding a `SKILL.md`.
+
+The flat skills layout is not a preference. oh-my-pi discovers skills exactly one level
+under a `skills/` root and ignores anything nested deeper, so no category folders.
 
 ```
+AGENTS.md
 skills/
   unslop/
     SKILL.md
@@ -15,49 +18,77 @@ skills/
 
 ## Install
 
-This repo is private, so clone it over SSH and run the installer. Keep the clone: the
-installed skills are symlinks pointing back into it.
+This repo is private, so clone it over SSH and run the installer. Keep the clone: what
+gets installed is symlinks pointing back into it.
 
 ```sh
-git clone git@github.com:SamHylamia/agent-skills.git ~/.local/share/agent-skills
-~/.local/share/agent-skills/install.sh
+git clone git@github.com:SamHylamia/agents.git ~/.local/share/agents
+~/.local/share/agents/install.sh
 ```
 
-To pull new skills later, `--update` fast-forwards the checkout first:
+To pull new work later, `--update` fast-forwards the checkout first:
 
 ```sh
-~/.local/share/agent-skills/install.sh --update
+~/.local/share/agents/install.sh --update
 ```
 
 That refuses to touch a checkout with uncommitted changes or a detached HEAD, and installs
-what is on disk when origin is unreachable. Since this is also where you author skills,
-it will never discard your edits to pick up someone else's.
+what is on disk when origin is unreachable. Since this is also where you write skills, it
+will never discard your edits to pick up someone else's.
 
 ## Usage
 
 ```sh
-./install.sh                       # every skill, for your user
-./install.sh unslop                # one skill
-./install.sh --project ~/work/api  # vendor into a project repo
+./install.sh                       # AGENTS.md and every skill, for your user
+./install.sh unslop                # one skill, AGENTS.md untouched
+./install.sh --agents-only         # AGENTS.md alone
+./install.sh --skills-only         # skills alone
+./install.sh --project ~/work/api  # vendor skills into a project repo
 ./install.sh --dry-run             # print the plan, change nothing
 ./install.sh --uninstall           # undo
 ```
 
+Naming skills on the command line means you want those skills, so AGENTS.md is left alone
+in that case.
+
+The installer replaces a symlink only when it already points into this checkout or when it
+dangles, which is what a renamed or moved clone leaves behind. A live link to somewhere
+else, or a real file, gets a warning and stays put.
+
+## AGENTS.md
+
+No agent reads a file called `AGENTS.md` from your home directory, and the three of them
+disagree on the name, so the installer links the same file under three names:
+
+| Target                               | Read by     |
+| ------------------------------------ | ----------- |
+| `~/.claude/CLAUDE.md`                | Claude Code |
+| `~/.copilot/copilot-instructions.md` | Copilot     |
+| `~/.agents/AGENTS.md`                | oh-my-pi    |
+
+oh-my-pi's native path is `~/.omp/agent/AGENTS.md`, but it also reads `~/.agent[s]/AGENTS.md`
+as user-level context, and `~/.agents` is already where the skills go. One directory fewer.
+
+`--project` never writes AGENTS.md. A project's `AGENTS.md` belongs to that project and its
+team, and these are my personal instructions, so mixing the two would be wrong.
+
+## Skill install targets
+
 Global installs symlink each skill directory into the three locations that between them
 cover all three agents:
 
-| Target               | Read by                |
-| -------------------- | ---------------------- |
-| `~/.claude/skills/`  | Claude Code            |
-| `~/.copilot/skills/` | Copilot CLI, VS Code   |
-| `~/.agents/skills/`  | oh-my-pi, Copilot      |
+| Target               | Read by              |
+| -------------------- | -------------------- |
+| `~/.claude/skills/`  | Claude Code          |
+| `~/.copilot/skills/` | Copilot CLI, VS Code |
+| `~/.agents/skills/`  | oh-my-pi, Copilot    |
 
-Copilot honours `XDG_CONFIG_HOME`, so `install.sh` writes to `$XDG_CONFIG_HOME/copilot/skills`
-when that variable is set.
+Copilot CLI relocates its config root with `COPILOT_HOME`, so `install.sh` honours that
+first, then `XDG_CONFIG_HOME/copilot`, then `~/.copilot`.
 
 Symlinks mean one edit in this repo reaches every agent. Claude Code documents support for
-symlinked skill directories and reloads them without a restart. Copilot CLI and oh-my-pi load
-skills at startup, so restart those.
+symlinked skill directories and reloads them without a restart. Copilot CLI and oh-my-pi
+load skills at startup, so restart those.
 
 ## Project installs
 
@@ -73,7 +104,7 @@ skills at startup, so restart those.
 keeps a single copy of the content under version control. Pass `--duplicate` to write two real
 copies instead, which is the safer choice for teams on Windows without `core.symlinks`.
 
-## Where skills live, per agent
+## Where things live, per agent
 
 Project level:
 
@@ -82,17 +113,26 @@ Project level:
 | `.claude/skills/` | yes         | yes     | yes         |
 | `.github/skills/` | no          | yes     | yes         |
 | `.agents/skills/` | no          | yes     | yes, native |
+| `AGENTS.md`       | yes         | yes     | yes         |
 
 Personal level:
 
-| Directory              | Claude Code | Copilot | oh-my-pi    |
-| ---------------------- | ----------- | ------- | ----------- |
-| `~/.claude/skills/`    | yes         | no      | yes         |
-| `~/.copilot/skills/`   | no          | yes     | no          |
-| `~/.agents/skills/`    | no          | yes     | yes         |
-| `~/.omp/agent/skills/` | no          | no      | yes, native |
+| Directory                            | Claude Code | Copilot | oh-my-pi    |
+| ------------------------------------ | ----------- | ------- | ----------- |
+| `~/.claude/skills/`                  | yes         | no      | yes         |
+| `~/.copilot/skills/`                 | no          | yes     | no          |
+| `~/.agents/skills/`                  | no          | yes     | yes         |
+| `~/.omp/agent/skills/`               | no          | no      | yes, native |
+| `~/.claude/CLAUDE.md`                | yes         | no      | yes         |
+| `~/.copilot/copilot-instructions.md` | no          | yes     | yes         |
+| `~/.agents/AGENTS.md`                | no          | no      | yes         |
+| `~/.omp/agent/AGENTS.md`             | no          | no      | yes, native |
 
-No single personal directory covers all three, which is why the installer writes three links.
+No single personal directory covers all three, which is why the installer writes three links
+per thing. oh-my-pi is the generous one: it reads every other agent's config as well as its
+own. That does not mean it loads my instructions three times. It keeps one user-level context
+file and lets the highest-priority provider win, and all three candidates are the same file
+anyway.
 
 ## Frontmatter
 
@@ -125,7 +165,8 @@ Public sources need no auth. To pull a skill out of a private repo, set `GITHUB_
 ## Working in this repo
 
 `.claude/skills/unslop` is a relative symlink to `skills/unslop`, so the agents you use while
-editing this repo run the skills it collects.
+editing this repo run the skills it collects. `AGENTS.md` at the root is picked up as project
+context too, which is a useful side effect: you see what you are about to install.
 
 ## Skills
 

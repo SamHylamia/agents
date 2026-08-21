@@ -3,6 +3,7 @@
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SKILLS_DIR="$REPO_ROOT/skills"
 SOURCES_FILE="$REPO_ROOT/sources.toml"
+AGENTS_FILE="$REPO_ROOT/AGENTS.md"
 
 if [ -t 1 ]; then
   C_DIM=$'\033[2m'; C_RED=$'\033[31m'; C_GRN=$'\033[32m'
@@ -13,6 +14,18 @@ fi
 
 die()  { printf '%serror:%s %s\n' "$C_RED" "$C_OFF" "$*" >&2; exit 1; }
 warn() { printf '%swarning:%s %s\n' "$C_YEL" "$C_OFF" "$*" >&2; }
+
+# Copilot CLI's per-user config root. COPILOT_HOME is its own override and wins;
+# XDG_CONFIG_HOME is honoured after it so an XDG-style home still works.
+copilot_home() {
+  if [ -n "${COPILOT_HOME:-}" ]; then
+    printf '%s\n' "$COPILOT_HOME"
+  elif [ -n "${XDG_CONFIG_HOME:-}" ]; then
+    printf '%s/copilot\n' "$XDG_CONFIG_HOME"
+  else
+    printf '%s/.copilot\n' "$HOME"
+  fi
+}
 
 # All skill directory names under skills/.
 all_skills() {
