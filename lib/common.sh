@@ -27,6 +27,29 @@ copilot_home() {
   fi
 }
 
+# oh-my-pi's per-user agent directory, where its global AGENTS.md lives.
+# `omp config path` prints it and already accounts for profiles, XDG
+# relocation, and PI_CODING_AGENT_DIR, so ask omp when omp is installed.
+# The fallback reimplements the default: ~/<PI_CONFIG_DIR|.omp>/agent, plus
+# profiles/<name>/ when a profile is set.
+omp_agent_dir() {
+  local dir
+  if command -v omp >/dev/null && dir="$(omp config path 2>/dev/null)" && [ -n "$dir" ]; then
+    printf '%s\n' "$dir"
+    return
+  fi
+  if [ -n "${PI_CODING_AGENT_DIR:-}" ]; then
+    printf '%s\n' "$PI_CODING_AGENT_DIR"
+    return
+  fi
+  local root="$HOME/${PI_CONFIG_DIR:-.omp}"
+  local profile="${OMP_PROFILE:-${PI_PROFILE:-}}"
+  case "$profile" in
+    ''|default) printf '%s/agent\n' "$root" ;;
+    *)          printf '%s/profiles/%s/agent\n' "$root" "$profile" ;;
+  esac
+}
+
 # All skill directory names under skills/.
 all_skills() {
   [ -d "$SKILLS_DIR" ] || return 0

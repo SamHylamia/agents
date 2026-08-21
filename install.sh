@@ -34,7 +34,7 @@ options:
 global targets (default):
   ~/.claude/CLAUDE.md                   Claude Code       <- AGENTS.md
   ~/.copilot/copilot-instructions.md    Copilot           <- AGENTS.md
-  ~/.agents/AGENTS.md                   oh-my-pi          <- AGENTS.md
+  ~/.omp/agent/AGENTS.md                oh-my-pi          <- AGENTS.md
   ~/.claude/skills                      Claude Code
   ~/.copilot/skills                     Copilot
   ~/.agents/skills                      oh-my-pi, Copilot
@@ -107,6 +107,7 @@ run() {
 }
 
 copilot_root="$(copilot_home)"
+omp_root="$(omp_agent_dir)"
 
 # True when <dest> is a symlink this repo may take over: it already points at
 # <src>, or it resolves inside this checkout, or it dangles. A dangling link is
@@ -153,12 +154,15 @@ link_path() {
 }
 
 # Each agent reads a different filename, so the same AGENTS.md gets three names.
+# oh-my-pi keeps exactly one user-level context file and the highest-priority
+# provider wins, so its own path has to be the one we write: anything else it
+# reads is shadowed by ~/.claude/CLAUDE.md.
 install_agents_md() {
   [ -f "$AGENTS_FILE" ] || die "no AGENTS.md in $REPO_ROOT"
   printf '%sAGENTS.md%s\n' "$C_BLD" "$C_OFF"
   link_path "$HOME/.claude/CLAUDE.md"                "$AGENTS_FILE"
   link_path "$copilot_root/copilot-instructions.md"  "$AGENTS_FILE"
-  link_path "$HOME/.agents/AGENTS.md"                "$AGENTS_FILE"
+  link_path "$omp_root/AGENTS.md"                    "$AGENTS_FILE"
 }
 
 install_global() {
