@@ -30,3 +30,8 @@ path    = "skills/engineering/domain-modeling"
 ref     = "main"
 license = "MIT (c) 2026 Matt Pocock"
 
+[to-spec]
+url     = "https://github.com/mattpocock/skills"
+path    = "skills/engineering/to-spec"
+ref     = "main"
+license = "MIT (c) 2026 Matt Pocock"

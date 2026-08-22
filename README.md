@@ -199,11 +199,17 @@ context too, which is a useful side effect: you see what you are about to instal
 | `grilling`        | Interviews you in rounds to stress-test a plan   | [pocock] | MIT     |
 | `domain-modeling` | Sharpens terminology, writes CONTEXT.md and ADRs | [pocock] | MIT     |
 | `grill-with-docs` | Runs the two above together                      | [pocock] | MIT     |
+| `to-spec`         | Turns the conversation into a spec, no interview | [pocock] | MIT     |
 
 [pstack]: https://github.com/cursor/plugins/tree/main/pstack/skills/unslop
 [pocock]: https://github.com/mattpocock/skills/tree/main/skills
 
 `grill-with-docs` is a two-line skill whose whole body is "invoke `grilling` and
-`domain-modeling`", so both have to be installed for it to do anything. It carries
-`disable-model-invocation: true`, meaning you ask for it by name; the other two can fire on
-their own.
+`domain-modeling`", so both have to be installed for it to do anything. It and `to-spec` carry
+`disable-model-invocation: true`, meaning you ask for those two by name; `grilling` and
+`domain-modeling` can fire on their own.
+
+`to-spec` ends by publishing to a project issue tracker, which upstream configures through a
+`setup-matt-pocock-skills` skill that is not collected here. Missing it, `to-spec` will tell you
+to run that skill. Say where the issues go instead, or write the repo's
+`docs/agents/issue-tracker.md` yourself.
