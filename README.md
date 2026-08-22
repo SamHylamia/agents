@@ -193,8 +193,17 @@ context too, which is a useful side effect: you see what you are about to instal
 
 ## Skills
 
-| Skill    | What it does                   | From     | License |
-| -------- | ------------------------------ | -------- | ------- |
-| `unslop` | Cuts AI tells, adds voice back | [pstack] | MIT     |
+| Skill             | What it does                                     | From     | License |
+| ----------------- | ------------------------------------------------ | -------- | ------- |
+| `unslop`          | Cuts AI tells, adds voice back                   | [pstack] | MIT     |
+| `grilling`        | Interviews you in rounds to stress-test a plan   | [pocock] | MIT     |
+| `domain-modeling` | Sharpens terminology, writes CONTEXT.md and ADRs | [pocock] | MIT     |
+| `grill-with-docs` | Runs the two above together                      | [pocock] | MIT     |
 
 [pstack]: https://github.com/cursor/plugins/tree/main/pstack/skills/unslop
+[pocock]: https://github.com/mattpocock/skills/tree/main/skills
+
+`grill-with-docs` is a two-line skill whose whole body is "invoke `grilling` and
+`domain-modeling`", so both have to be installed for it to do anything. It carries
+`disable-model-invocation: true`, meaning you ask for it by name; the other two can fire on
+their own.
