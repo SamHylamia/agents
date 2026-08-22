@@ -187,9 +187,11 @@ Public sources need no auth. To pull a skill out of a private repo, set `GITHUB_
 
 ## Working in this repo
 
-`.claude/skills/unslop` is a relative symlink to `skills/unslop`, so the agents you use while
-editing this repo run the skills it collects. `AGENTS.md` at the root is picked up as project
-context too, which is a useful side effect: you see what you are about to install.
+`AGENTS.md` at the root is picked up as project context, which is a useful side effect: you see
+what you are about to install.
+
+There is no `.claude/skills/` here. A global install already puts every skill in this repo on
+your path, so a second set of links inside the repo bought nothing and listed each skill twice.
 
 ## Skills
 
