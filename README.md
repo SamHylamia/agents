@@ -176,6 +176,12 @@ it identical to the frontmatter `name`, which Copilot requires.
 `update.sh` downloads the recorded ref, diffs it against the local copy, and asks before
 overwriting. Local edits survive unless you accept the upstream version, so read the diff.
 
+Some publishers ship per-vendor sidecars next to `SKILL.md`, an `agents/openai.yaml` and the
+like, that only their own tooling reads. `IGNORE_NAMES` in `lib/common.sh` lists what to drop:
+`update.sh` strips those paths from what it downloads and excludes them from its diffs, so a
+skill without them still reads as up to date and accepting an upstream version never puts them
+back.
+
 Public sources need no auth. To pull a skill out of a private repo, set `GITHUB_TOKEN` or
 `GH_TOKEN` and `update.sh` fetches through the authenticated API instead.
 

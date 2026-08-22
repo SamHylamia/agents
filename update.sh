@@ -33,6 +33,8 @@ done
 command -v curl >/dev/null || die "curl is required"
 command -v tar  >/dev/null || die "tar is required"
 
+mapfile -t DIFF_EXCLUDE < <(diff_exclude_args)
+
 mapfile -t SKILLS < <(resolve_skills "${args[@]+"${args[@]}"}")
 
 WORK="$(mktemp -d)"
@@ -69,6 +71,7 @@ fetch_upstream() {
 
   [ -d "$extract/$path" ] || { warn "path '$path' not found in $slug @ $ref"; return 1; }
   rm -rf "$dest"; cp -R "$extract/$path" "$dest"
+  prune_ignored "$dest"
 }
 
 for name in "${SKILLS[@]}"; do
@@ -86,13 +89,13 @@ for name in "${SKILLS[@]}"; do
   mkdir -p "$WORK/upstream" "$WORK/local"
   fetch_upstream "$url" "$ref" "$path" "$new" || { skipped=$((skipped + 1)); continue; }
 
-  if diff -ru "$SKILLS_DIR/$name" "$new" >/dev/null 2>&1; then
+  if diff -ru "${DIFF_EXCLUDE[@]}" "$SKILLS_DIR/$name" "$new" >/dev/null 2>&1; then
     printf '  %sup to date%s\n' "$C_DIM" "$C_OFF"; continue
   fi
 
   changed=$((changed + 1))
   rm -rf "$WORK/local/$name"; cp -R "$SKILLS_DIR/$name" "$WORK/local/$name"
-  ( cd "$WORK" && diff -ru --color=auto "local/$name" "upstream/$name" ) || true
+  ( cd "$WORK" && diff -ru --color=auto "${DIFF_EXCLUDE[@]}" "local/$name" "upstream/$name" ) || true
 
   if [ "$CHECK" -eq 1 ]; then continue; fi
 

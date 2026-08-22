@@ -50,6 +50,29 @@ omp_agent_dir() {
   esac
 }
 
+# Upstream files this repo does not collect, matched by name at any depth.
+# `agents/` holds per-vendor sidecars (openai.yaml and friends) that only the
+# publishing repo's own tooling reads. update.sh strips these from what it
+# fetches and excludes them from its diffs, so a skill still counts as up to
+# date without them.
+IGNORE_NAMES=(agents)
+
+# Delete every ignored path inside a directory: prune_ignored <dir>
+prune_ignored() {
+  local dir="$1" name
+  [ -d "$dir" ] || return 0
+  for name in "${IGNORE_NAMES[@]}"; do
+    # -depth so a matched directory goes after its own contents.
+    find "$dir" -depth -name "$name" -exec rm -rf {} +
+  done
+}
+
+# diff arguments that skip the ignored paths on both sides.
+diff_exclude_args() {
+  local name
+  for name in "${IGNORE_NAMES[@]}"; do printf '%s\n%s\n' -x "$name"; done
+}
+
 # All skill directory names under skills/.
 all_skills() {
   [ -d "$SKILLS_DIR" ] || return 0
