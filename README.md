@@ -195,13 +195,13 @@ your path, so a second set of links inside the repo bought nothing and listed ea
 
 ## Skills
 
-| Skill             | What it does                                     | From     | License |
-| ----------------- | ------------------------------------------------ | -------- | ------- |
-| `unslop`          | Cuts AI tells, adds voice back                   | [pstack] | MIT     |
-| `grilling`        | Interviews you in rounds to stress-test a plan   | [pocock] | MIT     |
-| `domain-modeling` | Sharpens terminology, writes CONTEXT.md and ADRs | [pocock] | MIT     |
-| `grill-with-docs` | Runs the two above together                      | [pocock] | MIT     |
-| `to-spec`         | Turns the conversation into a spec, no interview | [pocock] | MIT     |
+| Skill             | What it does                                       | From     | License |
+| ----------------- | -------------------------------------------------- | -------- | ------- |
+| `unslop`          | Cuts AI tells, adds voice back                     | [pstack] | MIT     |
+| `grilling`        | Interviews you in rounds to stress-test a plan     | [pocock] | MIT     |
+| `domain-modeling` | Sharpens terminology, writes CONTEXT.md and ADRs   | [pocock] | MIT     |
+| `grill-with-docs` | Runs the two above together                        | [pocock] | MIT     |
+| `to-spec`         | Writes the conversation up as a spec, no interview | [pocock] | MIT     |
 
 [pstack]: https://github.com/cursor/plugins/tree/main/pstack/skills/unslop
 [pocock]: https://github.com/mattpocock/skills/tree/main/skills
@@ -211,7 +211,7 @@ your path, so a second set of links inside the repo bought nothing and listed ea
 `disable-model-invocation: true`, meaning you ask for those two by name; `grilling` and
 `domain-modeling` can fire on their own.
 
-`to-spec` ends by publishing to a project issue tracker, which upstream configures through a
-`setup-matt-pocock-skills` skill that is not collected here. Missing it, `to-spec` will tell you
-to run that skill. Say where the issues go instead, or write the repo's
-`docs/agents/issue-tracker.md` yourself.
+`to-spec` is deliberately forked from upstream. There it files the spec in an issue tracker,
+which takes a `setup-matt-pocock-skills` skill this repo does not collect; here it writes
+`agent-ws/features/<feature>/spec.md` in the target repo and files nothing. So `update.sh` reports
+a diff for it on every run, and accepting the upstream version undoes the fork.

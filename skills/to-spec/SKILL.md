@@ -1,12 +1,10 @@
 ---
 name: to-spec
-description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
+description: "Turn the current conversation into a spec.md file in the repo: no interview, just synthesis of what you've already discussed."
 disable-model-invocation: true
 ---
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
-
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
 
 ## Process
 
@@ -16,7 +14,11 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+3. Write the spec using the template below to `agent-ws/features/<feature>/spec.md`, relative to the repo root. `<feature>` is a short kebab-case slug for the thing being built, taken from the conversation: `agent-ws/features/bulk-invite/spec.md`. Create the directories if they are missing.
+
+If that file already exists, read it and edit it in place. Never write a second spec for the same feature under a new slug.
+
+Tell the user the path you wrote, and stop there. Writing the file is the whole of step 3.
 
 <spec-template>
 
