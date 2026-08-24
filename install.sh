@@ -37,7 +37,7 @@ global targets (default):
   ~/.omp/agent/AGENTS.md                oh-my-pi          <- AGENTS.md
   ~/.claude/skills                      Claude Code
   ~/.copilot/skills                     Copilot
-  ~/.agents/skills                      oh-my-pi, Copilot
+  ~/.omp/agent/skills                   oh-my-pi
 
 project targets (--project):
   <proj>/.github/skills/<name>/   real files, committed
@@ -122,6 +122,18 @@ replaceable() {
   case "$target" in "$REPO_ROOT"/*) return 0 ;; *) return 1 ;; esac
 }
 
+# True when <dest> is a symlink whose target names this checkout, resolved or
+# not. Stricter than replaceable(): a dangling link to somebody else's path is
+# not ours to delete.
+from_this_repo() {
+  local dest="$1" raw target
+  [ -L "$dest" ] || return 1
+  raw="$(readlink "$dest")"
+  case "$raw" in "$REPO_ROOT"/*) return 0 ;; esac
+  target="$(readlink -f "$dest" 2>/dev/null)" || return 1
+  case "$target" in "$REPO_ROOT"/*) return 0 ;; *) return 1 ;; esac
+}
+
 # link_path <dest> <src>
 link_path() {
   local dest="$1" src="$2"
@@ -171,7 +183,24 @@ install_global() {
   printf '%s%s%s\n' "$C_BLD" "$name" "$C_OFF"
   link_path "$HOME/.claude/skills/$name"  "$src"
   link_path "$copilot_root/skills/$name"  "$src"
-  link_path "$HOME/.agents/skills/$name"  "$src"
+  link_path "$omp_root/skills/$name"      "$src"
+}
+
+# Earlier versions aimed at ~/.agents for oh-my-pi, which reads it but ranks it
+# below ~/.claude, which was already linked, so it never won. Drop the links we left
+# there, and the directories once they are empty. Only our own links go: a
+# broken link to somewhere else still belongs to whoever made it.
+prune_legacy() {
+  local p
+  for p in "$HOME/.agents/AGENTS.md" "$HOME/.agents/skills"/*; do
+    [ -L "$p" ] || continue
+    if from_this_repo "$p"; then
+      run rm "$p"; printf '  %spruned%s    %s\n' "$C_YEL" "$C_OFF" "$p"
+    else
+      warn "$p is not ours, leaving it alone"
+    fi
+  done
+  run rmdir "$HOME/.agents/skills" "$HOME/.agents" 2>/dev/null || true
 }
 
 install_project() {
@@ -220,5 +249,6 @@ else
   printf 'global\n\n'
   [ "$DO_AGENTS" -eq 0 ] || install_agents_md
   for s in "${SKILLS[@]+"${SKILLS[@]}"}"; do install_global "$s"; done
+  prune_legacy
   [ "$UNINSTALL" -eq 1 ] || printf '\n%sRestart Copilot CLI and oh-my-pi to pick these up. Claude Code reloads on its own.%s\n' "$C_DIM" "$C_OFF"
 fi

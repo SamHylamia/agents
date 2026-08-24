@@ -76,28 +76,33 @@ be the file that loads. See [context files](https://omp.sh/docs/context-files).
 XDG relocation, and `PI_CODING_AGENT_DIR` all move it. Without omp on `PATH` it falls back to
 `~/.omp/agent`.
 
-oh-my-pi splits what the other two put in one file. `AGENTS.md` is injected at session start,
-`RULES.md` rides along on every request, and `SYSTEM.md` and `APPEND_SYSTEM.md` change the
-system prompt. If an instruction has to stay enforced deep into a long session, it belongs in
-`~/.omp/agent/RULES.md`, which this installer deliberately leaves alone.
+oh-my-pi splits what the other two put in one file. `AGENTS.md` holds standing instructions,
+`RULES.md` holds sticky always-apply rules, and `SYSTEM.md` and `APPEND_SYSTEM.md` change the
+built-in system instructions. `RULES.md` is also the one file exempt from the one-per-scope
+rule: the user-wide copy and the nearest project `.omp/RULES.md` both load. Anything that has
+to stay enforced belongs in `~/.omp/agent/RULES.md`, which this installer leaves alone.
 
 `--project` never writes AGENTS.md. A project's `AGENTS.md` belongs to that project and its
 team, and these are my personal instructions, so mixing the two would be wrong.
 
 ## Skill install targets
 
-Global installs symlink each skill directory into the three locations that between them
-cover all three agents:
+Global installs symlink each skill directory into one location per agent, each agent's own:
 
-| Target               | Read by               |
-| -------------------- | --------------------- |
-| `~/.claude/skills/`  | Claude Code, oh-my-pi |
-| `~/.copilot/skills/` | Copilot CLI, VS Code  |
-| `~/.agents/skills/`  | Copilot, oh-my-pi     |
+| Target                 | Read by              |
+| ---------------------- | -------------------- |
+| `~/.claude/skills/`    | Claude Code          |
+| `~/.copilot/skills/`   | Copilot CLI, VS Code |
+| `~/.omp/agent/skills/` | oh-my-pi             |
 
-oh-my-pi's own global skills directory is `~/.omp/agent/skills/`, but it
-[also discovers](https://omp.sh/docs/skills) `~/.claude/skills/`, so it picks these up from
-the Claude Code link and needs no fourth one.
+oh-my-pi [also discovers](https://omp.sh/docs/skills) `~/.claude/skills/`, so the Claude Code
+link alone would reach it. Writing its own directory anyway keeps `/extensions` honest about
+where a skill came from and survives dropping the Claude Code link later. It does not read
+`~/.copilot/skills/` at all, so that link serves Copilot only.
+
+Earlier versions wrote `~/.agents/skills/` for oh-my-pi instead. It does read that path, but
+ranks it below `~/.claude/skills/`, which was already linked, so it never won. A global
+install prunes what it left behind.
 
 Copilot CLI relocates its config root with `COPILOT_HOME`, so `install.sh` honours that
 first, then `XDG_CONFIG_HOME/copilot`, then `~/.copilot`.
@@ -140,16 +145,22 @@ Personal level:
 | `~/.copilot/skills/`                 | no          | yes     | no          |
 | `~/.agents/skills/`                  | no          | yes     | yes         |
 | `~/.omp/agent/skills/`               | no          | no      | yes, native |
+| `~/.omp/agent/managed-skills/`       | no          | no      | yes, native |
 | `~/.claude/CLAUDE.md`                | yes         | no      | yes         |
 | `~/.copilot/copilot-instructions.md` | no          | yes     | yes         |
 | `~/.agents/AGENTS.md`                | no          | no      | yes         |
 | `~/.omp/agent/AGENTS.md`             | no          | no      | yes, native |
 
+`~/.omp/agent/managed-skills/` is listed for completeness, not as a target. oh-my-pi's
+auto-learn writes generated skills there and keeps them apart from authored ones, so nothing
+here should touch it.
+
 No single personal directory covers all three, which is why the installer writes three links
-per thing. oh-my-pi is the generous one: it reads every other agent's config as well as its
-own. For context files that generosity has a catch. Only one user-level file survives, chosen
-by provider priority, and the order is `~/.omp/agent` (100), `~/.claude` (80), `~/.agent[s]`
-(70), `~/.copilot` (30). Write oh-my-pi's own path or expect to be shadowed.
+per thing. oh-my-pi is the generous one: it reads most of the other agents' config as well as
+its own. For context files that generosity has a catch. Only one provider survives per scope,
+and the [documented order](https://omp.sh/docs/context-files) is `native`, `claude`, `agents`,
+`codex`, `gemini`, `opencode`, `github`, `agents-md`. Skills rank the same way. Write oh-my-pi's
+own path or expect to be shadowed, and check `/extensions` rather than guessing.
 
 ## Frontmatter
 
