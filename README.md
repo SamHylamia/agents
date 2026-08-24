@@ -176,6 +176,10 @@ it identical to the frontmatter `name`, which Copilot requires.
 `update.sh` downloads the recorded ref, diffs it against the local copy, and asks before
 overwriting. Local edits survive unless you accept the upstream version, so read the diff.
 
+A skill you have edited on purpose gets `fork = "yes"` in its `sources.toml` entry. `update.sh`
+still prints its diff every run, so upstream changes stay visible, but it will not overwrite
+that skill, `--yes` included. Merge what you want from the diff by hand.
+
 Some publishers ship per-vendor sidecars next to `SKILL.md`, an `agents/openai.yaml` and the
 like, that only their own tooling reads. `IGNORE_NAMES` in `lib/common.sh` lists what to drop:
 `update.sh` strips those paths from what it downloads and excludes them from its diffs, so a
@@ -213,5 +217,5 @@ your path, so a second set of links inside the repo bought nothing and listed ea
 
 `to-spec` is deliberately forked from upstream. There it files the spec in an issue tracker,
 which takes a `setup-matt-pocock-skills` skill this repo does not collect; here it writes
-`agent-ws/features/<feature>/spec.md` in the target repo and files nothing. So `update.sh` reports
-a diff for it on every run, and accepting the upstream version undoes the fork.
+`agent-ws/features/<feature>/spec.md` in the target repo and files nothing. It is marked
+`fork = "yes"`, so `update.sh` shows its diff without ever reverting the fork.

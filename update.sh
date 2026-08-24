@@ -14,7 +14,7 @@ With no skill names, checks every skill listed in sources.toml.
 
 options:
   --check, -c   show diffs only, never write
-  --yes, -y     apply every change without asking
+  --yes, -y     apply every change without asking (forks excepted)
   --help, -h    this text
 EOF
 }
@@ -43,6 +43,7 @@ trap 'rm -rf "$WORK"' EXIT
 changed=0
 skipped=0
 applied=0
+forked=0
 
 fetch_upstream() {
   # fetch_upstream <url> <ref> <path> <destdir>
@@ -97,6 +98,12 @@ for name in "${SKILLS[@]}"; do
   rm -rf "$WORK/local/$name"; cp -R "$SKILLS_DIR/$name" "$WORK/local/$name"
   ( cd "$WORK" && diff -ru --color=auto "${DIFF_EXCLUDE[@]}" "local/$name" "upstream/$name" ) || true
 
+  if is_forked "$name"; then
+    printf '  %sforked, keeping local%s %s(take anything you want from that diff by hand)%s\n' \
+      "$C_YEL" "$C_OFF" "$C_DIM" "$C_OFF"
+    forked=$((forked + 1)); continue
+  fi
+
   if [ "$CHECK" -eq 1 ]; then continue; fi
 
   if [ "$YES" -eq 0 ]; then
@@ -113,5 +120,5 @@ for name in "${SKILLS[@]}"; do
   printf '  %supdated%s\n' "$C_GRN" "$C_OFF"
 done
 
-printf '\n%d changed, %d applied, %d skipped\n' "$changed" "$applied" "$skipped"
+printf '\n%d changed, %d applied, %d forked, %d skipped\n' "$changed" "$applied" "$forked" "$skipped"
 [ "$applied" -eq 0 ] || printf '%sSymlinked installs pick this up already. Re-run install.sh --project for vendored copies.%s\n' "$C_DIM" "$C_OFF"

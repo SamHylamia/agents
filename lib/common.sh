@@ -102,6 +102,14 @@ source_field() {
   ' "$SOURCES_FILE"
 }
 
+# Whether a skill's local copy is an intentional fork: is_forked <skill>
+# update.sh still prints its upstream diff, so drift stays visible, but never
+# overwrites it, not even under --yes.
+is_forked() {
+  local v; v="$(source_field "$1" fork)"
+  case "${v,,}" in yes|true|1) return 0 ;; *) return 1 ;; esac
+}
+
 # Resolve requested names, defaulting to every skill. Validates each exists.
 resolve_skills() {
   local names=("$@") out=()

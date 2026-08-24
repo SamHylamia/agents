@@ -5,6 +5,8 @@
 #   path     path to the skill directory inside that repository
 #   ref      branch, tag, or commit to fetch
 #   license  upstream license, for attribution
+#   fork     "yes" when the local copy is edited on purpose. update.sh still
+#            shows the upstream diff, but will not overwrite it, --yes included.
 
 [unslop]
 url     = "https://github.com/cursor/plugins"
@@ -35,3 +37,4 @@ url     = "https://github.com/mattpocock/skills"
 path    = "skills/engineering/to-spec"
 ref     = "main"
 license = "MIT (c) 2026 Matt Pocock"
+fork    = "yes"
