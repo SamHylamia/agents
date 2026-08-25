@@ -9,35 +9,28 @@ Actively build and sharpen the project's domain model as you design. This is the
 
 ## File structure
 
-Most repos have a single context:
+Domain docs live under `agent-ws/docs/`, **not** at the repo root. `agent-ws/` is gitignored, so these are
+local working notes: never committed, never reviewed, not seen by teammates. Most repos have a single
+context:
 
-```
+```text
 /
-├── CONTEXT.md
-├── docs/
+├── agent-ws/docs/
+│   ├── CONTEXT.md
 │   └── adr/
 │       ├── 0001-event-sourced-orders.md
 │       └── 0002-postgres-for-write-model.md
 └── src/
 ```
 
-If a `CONTEXT-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
+If `agent-ws/docs/CONTEXT-MAP.md` exists, the repo has multiple contexts. The map lists them and points to
+where each one's `CONTEXT.md` lives; system-wide ADRs stay in `agent-ws/docs/adr/`.
 
-```
-/
-├── CONTEXT-MAP.md
-├── docs/
-│   └── adr/                          ← system-wide decisions
-├── src/
-│   ├── ordering/
-│   │   ├── CONTEXT.md
-│   │   └── docs/adr/                 ← context-specific decisions
-│   └── billing/
-│       ├── CONTEXT.md
-│       └── docs/adr/
-```
+Create files lazily: only when you have something to write. If no `CONTEXT.md` exists, create one when the
+first term is resolved. If no `agent-ws/docs/adr/` exists, create it when the first ADR is needed.
 
-Create files lazily: only when you have something to write. If no `CONTEXT.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
+When a decision belongs in the committed record rather than in local notes, the repo's own documentation
+tree is its home — check the repo's `AGENTS.md` for where that is.
 
 ## During the session
 
