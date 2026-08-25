@@ -5,7 +5,7 @@ description: Build and sharpen a project's domain model. Use when discussing cod
 
 # Domain Modeling
 
-Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `CONTEXT.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
+Actively build and sharpen the project's domain model as you design. This is the _active_ discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely _reading_ `CONTEXT.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
 
 ## File structure
 
@@ -55,6 +55,23 @@ When the user states how something works, check whether the code agrees. If you 
 When a term is resolved, update `CONTEXT.md` right there. Don't batch these up: capture them as they happen. Use the format in [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md).
 
 `CONTEXT.md` should be totally devoid of implementation details. Do not treat `CONTEXT.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
+
+### Let the repo's own vocabulary win
+
+Many repos already have a controlled vocabulary that predates `CONTEXT.md`, such as an abbreviations table, unit
+naming rules, a coding standard. It wins. Check it before naming anything, and never introduce a new
+abbreviation without adding it there.
+`CONTEXT.md` records domain concepts; it does not override the repo's identifier conventions.
+
+When your output names a domain concept, use the term as the repo defines it, then as `CONTEXT.md` defines it.
+Don't drift to synonyms. If the concept is in neither, that's a signal:
+Either you're inventing language the project doesn't use, or there's a real gap worth recording.
+
+### Flag conflicts, never override them silently
+
+If your work contradicts an existing ADR, surface it explicitly rather than quietly doing the other thing:
+
+> _Contradicts ADR-0002 (violations never clear in monitoring) — but worth reopening because…_
 
 ### Offer ADRs sparingly
 
