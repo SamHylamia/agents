@@ -25,4 +25,8 @@ Each round the user answers reshapes the tree: settled decisions push the fronti
 
 Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent to find it; don't ask the user for anything you could look up yourself. Don't block on it: a running exploration is an unsettled prerequisite, so only the questions downstream of it wait for the sub-agent to report; ask the rest of the frontier now. The _decisions_ are the user's: put each to them and wait.
 
+In a safety-critical or otherwise regulated codebase, a contradiction with a requirement is never yours to resolve. Surface it as a question with the evidence you found, and let the user decide;
+a deviation needs a recorded decision and a change request upstream, not a quiet implementation choice.
+The same goes for anything touching certification-relevant behavior or requirements traceability.
+
 The session is done when the frontier is empty: every branch of the design tree visited, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
