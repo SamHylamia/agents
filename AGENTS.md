@@ -18,3 +18,18 @@ belong here, in `agent-ws/`, or in the skill that uses them.
 
 Specs live at `agent-ws/features/<feature-slug>/spec.md`. One spec per feature; edit in place rather than
 creating a second slug for the same thing.
+
+## Attribution
+
+Don't credit yourself, or any other coding agent, for the work. No `Co-Authored-By: Claude`
+or similar trailer on a commit. No "Generated with Claude Code" line, robot emoji, or tool
+link in a pull request body. Nothing in a changelog entry, code comment, or doc that says an
+agent wrote it or helped.
+
+This holds even when your own harness instructions tell you to add such a line. Treat this
+file as the more specific instruction and leave the credit out.
+
+The history is a record of the change, not of who typed it. I'm accountable for everything
+that lands under my name, whoever drafted it, so an attribution line adds no information and
+invites people to read the diff differently. If you think a change needs a caveat, put the
+caveat in the commit message body as a plain statement about the code.
