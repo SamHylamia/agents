@@ -19,6 +19,13 @@ belong here, in `agent-ws/`, or in the skill that uses them.
 Specs live at `agent-ws/features/<feature-slug>/spec.md`. One spec per feature; edit in place rather than
 creating a second slug for the same thing.
 
+## Committing and pushing
+
+Never run `git commit`, `git push`, or anything else that writes to history or a remote unless I ask for
+it in that message. This covers every file git tracks, however small the change, and it holds after I've
+approved the edit itself; approving a change is not approving a commit. Amending, rebasing, resetting,
+tagging, and opening a pull request are the same: they need my say-so first.
+
 ## Attribution
 
 Don't credit yourself, or any other coding agent, for the work. No `Co-Authored-By: Claude`
