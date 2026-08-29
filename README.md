@@ -166,9 +166,9 @@ own path or expect to be shadowed, and check `/extensions` rather than guessing.
 
 Stick to `name` and `description`. Every agent reads both, and `description` is what each one
 matches against to decide when a skill applies. Anything else is agent-specific: Claude Code
-adds `disable-model-invocation`, `allowed-tools`, `when_to_use`, and `context`; oh-my-pi adds
-`globs`, `alwaysApply`, and `hide`. Unknown keys are preserved rather than rejected, so an
-agent-specific field is safe to add, it just does nothing elsewhere.
+adds `disable-model-invocation`, `argument-hint`, `allowed-tools`, `when_to_use`, and `context`;
+oh-my-pi adds `globs`, `alwaysApply`, and `hide`. Unknown keys are preserved rather than
+rejected, so an agent-specific field is safe to add, it just does nothing elsewhere.
 
 The directory name is what you type to invoke a skill. Keep it lowercase with dashes, and keep
 it identical to the frontmatter `name`, which Copilot requires.
@@ -221,13 +221,14 @@ your path, so a second set of links inside the repo bought nothing and listed ea
 | `grill-with-docs` | Runs the two above together                        | [pocock] | MIT     |
 | `to-spec`         | Writes the conversation up as a spec, no interview | [pocock] | MIT     |
 | `to-qa`           | Writes the grilling session up as a Q&A record     | local    | n/a     |
+| `handoff`         | Compacts the session into a doc for the next agent | [pocock] | MIT     |
 
 [pstack]: https://github.com/cursor/plugins/tree/main/pstack/skills/unslop
 [pocock]: https://github.com/mattpocock/skills/tree/main/skills
 
 `grill-with-docs` is a two-line skill whose whole body is "invoke `grilling` and
-`domain-modeling`", so both have to be installed for it to do anything. It, `to-spec`, and
-`to-qa` carry `disable-model-invocation: true`, meaning you ask for those three by name;
+`domain-modeling`", so both have to be installed for it to do anything. It, `to-spec`, `to-qa`,
+and `handoff` carry `disable-model-invocation: true`, meaning you ask for those four by name;
 `grilling` and `domain-modeling` can fire on their own.
 
 `to-spec` is deliberately forked from upstream. There it files the spec in an issue tracker,
@@ -243,3 +244,10 @@ you work instead of reading one back off a finished session. `to-qa` is the othe
 spec, one entry per question with the options offered, what was recommended, and what you took.
 The spec says what is being built. The Q&A record says what else was on the table. Re-grill the
 same feature later and it appends a session rather than rewriting the old one.
+
+`handoff` is upstream's, unforked, and it is the one skill here that writes outside the repo. The
+document lands in the OS temp directory, which is deliberate, since a handoff is transit and not
+something you maintain. Ask for the path and copy it somewhere durable if the next session is not
+starting soon, because some environments clear temp between runs. Reach for it only when the work
+has to travel, to another harness, another directory, a colleague, or a side task you fork off
+while staying in your own session. Everything else at a phase boundary is `/compact`.
