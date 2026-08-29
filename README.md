@@ -187,6 +187,9 @@ it identical to the frontmatter `name`, which Copilot requires.
 `update.sh` downloads the recorded ref, diffs it against the local copy, and asks before
 overwriting. Local edits survive unless you accept the upstream version, so read the diff.
 
+A skill written here rather than collected has no entry at all, so `update.sh` counts it as
+skipped every run. That is the expected output, not a missing source.
+
 A skill you have edited on purpose gets `fork = "yes"` in its `sources.toml` entry. `update.sh`
 still prints its diff every run, so upstream changes stay visible, but it will not overwrite
 that skill, `--yes` included. Merge what you want from the diff by hand.
@@ -217,16 +220,26 @@ your path, so a second set of links inside the repo bought nothing and listed ea
 | `domain-modeling` | Sharpens terminology, writes CONTEXT.md and ADRs   | [pocock] | MIT     |
 | `grill-with-docs` | Runs the two above together                        | [pocock] | MIT     |
 | `to-spec`         | Writes the conversation up as a spec, no interview | [pocock] | MIT     |
+| `to-qa`           | Writes the grilling session up as a Q&A record     | local    | n/a     |
 
 [pstack]: https://github.com/cursor/plugins/tree/main/pstack/skills/unslop
 [pocock]: https://github.com/mattpocock/skills/tree/main/skills
 
 `grill-with-docs` is a two-line skill whose whole body is "invoke `grilling` and
-`domain-modeling`", so both have to be installed for it to do anything. It and `to-spec` carry
-`disable-model-invocation: true`, meaning you ask for those two by name; `grilling` and
-`domain-modeling` can fire on their own.
+`domain-modeling`", so both have to be installed for it to do anything. It, `to-spec`, and
+`to-qa` carry `disable-model-invocation: true`, meaning you ask for those three by name;
+`grilling` and `domain-modeling` can fire on their own.
 
 `to-spec` is deliberately forked from upstream. There it files the spec in an issue tracker,
 which takes a `setup-matt-pocock-skills` skill this repo does not collect; here it writes
 `agent-ws/features/<feature>/spec.md` in the target repo and files nothing. It is marked
 `fork = "yes"`, so `update.sh` shows its diff without ever reverting the fork.
+
+`to-qa` is written here rather than collected. Nothing upstream records a grilling session, and
+the two skills that come closest point the wrong way. Matt's `to-questionnaire` sends questions
+out to someone who knows more than you do, and swe-workflow's `log-decisions` keeps a journal as
+you work instead of reading one back off a finished session. `to-qa` is the other half of
+`to-spec`. Run after the same grilling, it writes `agent-ws/features/<feature>/qa.md` beside the
+spec, one entry per question with the options offered, what was recommended, and what you took.
+The spec says what is being built. The Q&A record says what else was on the table. Re-grill the
+same feature later and it appends a session rather than rewriting the old one.
