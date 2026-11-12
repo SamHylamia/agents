@@ -56,7 +56,6 @@ When I lose track, restate the comment and the text or code it questions.
 - A file with unrelated uncommitted work: stage only the agreed hunk
   (build the file from `HEAD` plus the change, `git hash-object -w`, `git update-index --cacheinfo`),
   or set the unrelated diff aside as a patch and reapply it with `git apply -3`.
-- Run a force push as its own command, never chained with others.
 
 ## 4. Reply
 
