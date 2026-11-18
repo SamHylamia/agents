@@ -4,7 +4,7 @@
 
 My domain notes live under `agent-ws/docs/` in each repo, never at the repo root:
 
-- `agent-ws/docs/CONTEXT.md` — the domain glossary
+- `agent-ws/docs/GLOSSARY.md` — the domain glossary
 - `agent-ws/docs/adr/` — architecture decision records
 
 `agent-ws/` is gitignored everywhere, so it is mine: local working notes, never committed, never reviewed,

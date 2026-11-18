@@ -1,4 +1,4 @@
-# CONTEXT.md Format
+# GLOSSARY.md Format
 
 ## Structure
 
@@ -31,19 +31,19 @@ _Avoid_: Client, buyer, account
 
 ## Single vs multi-context repos
 
-**Single context (most repos):** one `agent-ws/docs/CONTEXT.md`.
+**Single context (most repos):** one `agent-ws/docs/GLOSSARY.md`.
 
-**Multiple contexts:** an `agent-ws/docs/CONTEXT-MAP.md` lists the contexts, where each one's
-`CONTEXT.md` lives, and how they relate:
+**Multiple contexts:** an `agent-ws/docs/GLOSSARY-MAP.md` lists the contexts, where each one's
+`GLOSSARY.md` lives, and how they relate:
 
 ```md
-# Context Map
+# Glossary Map
 
 ## Contexts
 
-- [Ordering](../../src/ordering/CONTEXT.md): receives and tracks customer orders
-- [Billing](../../src/billing/CONTEXT.md): generates invoices and processes payments
-- [Fulfillment](../../src/fulfillment/CONTEXT.md): manages warehouse picking and shipping
+- [Ordering](../../src/ordering/GLOSSARY.md): receives and tracks customer orders
+- [Billing](../../src/billing/GLOSSARY.md): generates invoices and processes payments
+- [Fulfillment](../../src/fulfillment/GLOSSARY.md): manages warehouse picking and shipping
 
 ## Relationships
 
@@ -54,6 +54,6 @@ _Avoid_: Client, buyer, account
 
 The skill infers which structure applies:
 
-- If `agent-ws/docs/CONTEXT-MAP.md` exists, read it to find contexts
-- If only `agent-ws/docs/CONTEXT.md` exists, single context
-- If neither exists, create `agent-ws/docs/CONTEXT.md` lazily when the first term is resolved
+- If `agent-ws/docs/GLOSSARY-MAP.md` exists, read it to find contexts
+- If only `agent-ws/docs/GLOSSARY.md` exists, single context
+- If neither exists, create `agent-ws/docs/GLOSSARY.md` lazily when the first term is resolved

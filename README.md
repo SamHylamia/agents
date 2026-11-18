@@ -217,7 +217,7 @@ your path, so a second set of links inside the repo bought nothing and listed ea
 | ----------------- | -------------------------------------------------- | -------- | ------- |
 | `unslop`          | Cuts AI tells, adds voice back                     | [pstack] | MIT     |
 | `grilling`        | Interviews you in rounds to stress-test a plan     | [pocock] | MIT     |
-| `domain-modeling` | Sharpens terminology, writes CONTEXT.md and ADRs   | [pocock] | MIT     |
+| `domain-modeling` | Sharpens terminology, writes GLOSSARY.md and ADRs   | [pocock] | MIT     |
 | `grill-with-docs` | Runs the two above together                        | [pocock] | MIT     |
 | `to-spec`         | Writes the conversation up as a spec, no interview | [pocock] | MIT     |
 | `to-qa`           | Writes the grilling session up as a Q&A record     | local    | n/a     |

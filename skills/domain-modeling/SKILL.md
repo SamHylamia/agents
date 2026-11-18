@@ -1,11 +1,11 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a CONTEXT.md, or recording or editing an ADR.
+description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
 ---
 
 # Domain Modeling
 
-Actively build and sharpen the project's domain model as you design. This is the _active_ discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely _reading_ `CONTEXT.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
+Actively build and sharpen the project's domain model as you design. This is the _active_ discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely _reading_ `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
 
 ## File structure
 
@@ -16,17 +16,17 @@ context:
 ```text
 /
 ├── agent-ws/docs/
-│   ├── CONTEXT.md
+│   ├── GLOSSARY.md
 │   └── adr/
 │       ├── 0001-event-sourced-orders.md
 │       └── 0002-postgres-for-write-model.md
 └── src/
 ```
 
-If `agent-ws/docs/CONTEXT-MAP.md` exists, the repo has multiple contexts. The map lists them and points to
-where each one's `CONTEXT.md` lives; system-wide ADRs stay in `agent-ws/docs/adr/`.
+If `agent-ws/docs/GLOSSARY-MAP.md` exists, the repo has multiple contexts. The map lists them and points to
+where each one's `GLOSSARY.md` lives; system-wide ADRs stay in `agent-ws/docs/adr/`.
 
-Create files lazily: only when you have something to write. If no `CONTEXT.md` exists, create one when the
+Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the
 first term is resolved. If no `agent-ws/docs/adr/` exists, create it when the first ADR is needed.
 
 When a decision belongs in the committed record rather than in local notes, the repo's own documentation
@@ -36,7 +36,7 @@ tree is its home — check the repo's `AGENTS.md` for where that is.
 
 ### Challenge against the glossary
 
-When the user uses a term that conflicts with the existing language in `CONTEXT.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"
+When the user uses a term that conflicts with the existing language in `GLOSSARY.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"
 
 ### Sharpen fuzzy language
 
@@ -50,20 +50,20 @@ When domain relationships are being discussed, stress-test them with specific sc
 
 When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
 
-### Update CONTEXT.md inline
+### Update GLOSSARY.md inline
 
-When a term is resolved, update `CONTEXT.md` right there. Don't batch these up: capture them as they happen. Use the format in [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md).
+When a term is resolved, update `GLOSSARY.md` right there. Don't batch these up: capture them as they happen. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
 
-`CONTEXT.md` should be totally devoid of implementation details. Do not treat `CONTEXT.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
+`GLOSSARY.md` should be totally devoid of implementation details. Do not treat `GLOSSARY.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
 
 ### Let the repo's own vocabulary win
 
-Many repos already have a controlled vocabulary that predates `CONTEXT.md`, such as an abbreviations table, unit
+Many repos already have a controlled vocabulary that predates `GLOSSARY.md`, such as an abbreviations table, unit
 naming rules, a coding standard. It wins. Check it before naming anything, and never introduce a new
 abbreviation without adding it there.
-`CONTEXT.md` records domain concepts; it does not override the repo's identifier conventions.
+`GLOSSARY.md` records domain concepts; it does not override the repo's identifier conventions.
 
-When your output names a domain concept, use the term as the repo defines it, then as `CONTEXT.md` defines it.
+When your output names a domain concept, use the term as the repo defines it, then as `GLOSSARY.md` defines it.
 Don't drift to synonyms. If the concept is in neither, that's a signal:
 Either you're inventing language the project doesn't use, or there's a real gap worth recording.
 
