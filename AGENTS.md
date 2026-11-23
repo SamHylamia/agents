@@ -19,6 +19,18 @@ belong here, in `agent-ws/`, or in the skill that uses them.
 Specs live at `agent-ws/features/<feature-slug>/spec.md`. One spec per feature; edit in place rather than
 creating a second slug for the same thing.
 
+## Editing prose when I flag something
+
+When I point at a line, treat it as a symptom of the passage, not a one-line fix.
+
+- Reread the whole paragraph or section first, and check what it has to do for the reader:
+  each term introduced before it is used, every case covered, the order matching what follows.
+- Rewrite the unit that has the problem, not just the flagged words.
+  A patch that fixes the line but leaves the paragraph awkward is not done.
+- After the edit, check that the surrounding text still holds: sentences the change made redundant,
+  terms and abbreviations whose first use moved, links and anchors.
+- Tell me what else was wrong besides the line I flagged.
+
 ## Committing and pushing
 
 Never run `git commit`, `git push`, or anything else that writes to history or a remote unless I ask for
