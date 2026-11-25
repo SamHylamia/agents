@@ -15,6 +15,11 @@ fi
 die()  { printf '%serror:%s %s\n' "$C_RED" "$C_OFF" "$*" >&2; exit 1; }
 warn() { printf '%swarning:%s %s\n' "$C_YEL" "$C_OFF" "$*" >&2; }
 
+# Claude Code's per-user config root. CLAUDE_CONFIG_DIR is its own override.
+claude_home() {
+  printf '%s\n' "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
+}
+
 # Copilot CLI's per-user config root. COPILOT_HOME is its own override and wins;
 # XDG_CONFIG_HOME is honoured after it so an XDG-style home still works.
 copilot_home() {
@@ -25,29 +30,6 @@ copilot_home() {
   else
     printf '%s/.copilot\n' "$HOME"
   fi
-}
-
-# oh-my-pi's per-user agent directory, where its global AGENTS.md lives.
-# `omp config path` prints it and already accounts for profiles, XDG
-# relocation, and PI_CODING_AGENT_DIR, so ask omp when omp is installed.
-# The fallback reimplements the default: ~/<PI_CONFIG_DIR|.omp>/agent, plus
-# profiles/<name>/ when a profile is set.
-omp_agent_dir() {
-  local dir
-  if command -v omp >/dev/null && dir="$(omp config path 2>/dev/null)" && [ -n "$dir" ]; then
-    printf '%s\n' "$dir"
-    return
-  fi
-  if [ -n "${PI_CODING_AGENT_DIR:-}" ]; then
-    printf '%s\n' "$PI_CODING_AGENT_DIR"
-    return
-  fi
-  local root="$HOME/${PI_CONFIG_DIR:-.omp}"
-  local profile="${OMP_PROFILE:-${PI_PROFILE:-}}"
-  case "$profile" in
-    ''|default) printf '%s/agent\n' "$root" ;;
-    *)          printf '%s/profiles/%s/agent\n' "$root" "$profile" ;;
-  esac
 }
 
 # Upstream files this repo does not collect, matched by name at any depth.

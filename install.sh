@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Link AGENTS.md and skills into the places Claude Code, GitHub Copilot, and
-# oh-my-pi read from.
+# Link AGENTS.md and skills into the places Claude Code and GitHub Copilot read
+# from.
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib/common.sh"
 
@@ -34,10 +34,10 @@ options:
 global targets (default):
   ~/.claude/CLAUDE.md                   Claude Code       <- AGENTS.md
   ~/.copilot/copilot-instructions.md    Copilot           <- AGENTS.md
-  ~/.omp/agent/AGENTS.md                oh-my-pi          <- AGENTS.md
   ~/.claude/skills                      Claude Code
   ~/.copilot/skills                     Copilot
-  ~/.omp/agent/skills                   oh-my-pi
+
+  CLAUDE_CONFIG_DIR replaces ~/.claude, COPILOT_HOME replaces ~/.copilot.
 
 project targets (--project):
   <proj>/.github/skills/<name>/   real files, committed
@@ -106,8 +106,8 @@ run() {
   if [ "$DRY" -eq 1 ]; then printf '%s  would: %s%s\n' "$C_DIM" "$*" "$C_OFF"; else "$@"; fi
 }
 
+claude_root="$(claude_home)"
 copilot_root="$(copilot_home)"
-omp_root="$(omp_agent_dir)"
 
 # True when <dest> is a symlink this repo may take over: it already points at
 # <src>, or it resolves inside this checkout, or it dangles. A dangling link is
@@ -118,18 +118,6 @@ replaceable() {
   [ -L "$dest" ] || return 1
   [ "$(readlink "$dest")" != "$src" ] || return 0
   [ -e "$dest" ] || return 0
-  target="$(readlink -f "$dest" 2>/dev/null)" || return 1
-  case "$target" in "$REPO_ROOT"/*) return 0 ;; *) return 1 ;; esac
-}
-
-# True when <dest> is a symlink whose target names this checkout, resolved or
-# not. Stricter than replaceable(): a dangling link to somebody else's path is
-# not ours to delete.
-from_this_repo() {
-  local dest="$1" raw target
-  [ -L "$dest" ] || return 1
-  raw="$(readlink "$dest")"
-  case "$raw" in "$REPO_ROOT"/*) return 0 ;; esac
   target="$(readlink -f "$dest" 2>/dev/null)" || return 1
   case "$target" in "$REPO_ROOT"/*) return 0 ;; *) return 1 ;; esac
 }
@@ -165,42 +153,20 @@ link_path() {
   printf '  %slinked%s    %s %s->%s %s\n' "$C_GRN" "$C_OFF" "$dest" "$C_DIM" "$C_OFF" "$src"
 }
 
-# Each agent reads a different filename, so the same AGENTS.md gets three names.
-# oh-my-pi keeps exactly one user-level context file and the highest-priority
-# provider wins, so its own path has to be the one we write: anything else it
-# reads is shadowed by ~/.claude/CLAUDE.md.
+# Each agent reads a different filename, so the same AGENTS.md gets two names.
 install_agents_md() {
   [ -f "$AGENTS_FILE" ] || die "no AGENTS.md in $REPO_ROOT"
   printf '%sAGENTS.md%s\n' "$C_BLD" "$C_OFF"
-  link_path "$HOME/.claude/CLAUDE.md"                "$AGENTS_FILE"
+  link_path "$claude_root/CLAUDE.md"                 "$AGENTS_FILE"
   link_path "$copilot_root/copilot-instructions.md"  "$AGENTS_FILE"
-  link_path "$omp_root/AGENTS.md"                    "$AGENTS_FILE"
 }
 
 install_global() {
   local name="$1"
   local src="$SKILLS_DIR/$name"
   printf '%s%s%s\n' "$C_BLD" "$name" "$C_OFF"
-  link_path "$HOME/.claude/skills/$name"  "$src"
+  link_path "$claude_root/skills/$name"   "$src"
   link_path "$copilot_root/skills/$name"  "$src"
-  link_path "$omp_root/skills/$name"      "$src"
-}
-
-# Earlier versions aimed at ~/.agents for oh-my-pi, which reads it but ranks it
-# below ~/.claude, which was already linked, so it never won. Drop the links we left
-# there, and the directories once they are empty. Only our own links go: a
-# broken link to somewhere else still belongs to whoever made it.
-prune_legacy() {
-  local p
-  for p in "$HOME/.agents/AGENTS.md" "$HOME/.agents/skills"/*; do
-    [ -L "$p" ] || continue
-    if from_this_repo "$p"; then
-      run rm "$p"; printf '  %spruned%s    %s\n' "$C_YEL" "$C_OFF" "$p"
-    else
-      warn "$p is not ours, leaving it alone"
-    fi
-  done
-  run rmdir "$HOME/.agents/skills" "$HOME/.agents" 2>/dev/null || true
 }
 
 install_project() {
@@ -249,6 +215,5 @@ else
   printf 'global\n\n'
   [ "$DO_AGENTS" -eq 0 ] || install_agents_md
   for s in "${SKILLS[@]+"${SKILLS[@]}"}"; do install_global "$s"; done
-  prune_legacy
-  [ "$UNINSTALL" -eq 1 ] || printf '\n%sRestart Copilot CLI and oh-my-pi to pick these up. Claude Code reloads on its own.%s\n' "$C_DIM" "$C_OFF"
+  [ "$UNINSTALL" -eq 1 ] || printf '\n%sRestart Copilot CLI to pick these up. Claude Code reloads on its own.%s\n' "$C_DIM" "$C_OFF"
 fi
