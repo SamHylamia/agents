@@ -5,6 +5,13 @@ SKILLS_DIR="$REPO_ROOT/skills"
 SOURCES_FILE="$REPO_ROOT/sources.toml"
 AGENTS_FILE="$REPO_ROOT/AGENTS.md"
 
+# Git Bash's `ln -s` silently copies instead of linking unless told otherwise.
+# Ask for real symlinks and fail loudly when Windows refuses them (Developer
+# Mode off, not elevated), rather than leave copies that look like links.
+case "$(uname -s)" in
+  MINGW*|MSYS*) export MSYS="${MSYS:+$MSYS }winsymlinks:nativestrict" ;;
+esac
+
 if [ -t 1 ]; then
   C_DIM=$'\033[2m'; C_RED=$'\033[31m'; C_GRN=$'\033[32m'
   C_YEL=$'\033[33m'; C_BLD=$'\033[1m'; C_OFF=$'\033[0m'
