@@ -21,13 +21,6 @@ ref     = "main"
 license = "MIT (c) 2026 Matt Pocock"
 fork    = "yes"
 
-[domain-modeling]
-url     = "https://github.com/mattpocock/skills"
-path    = "skills/engineering/domain-modeling"
-ref     = "main"
-license = "MIT (c) 2026 Matt Pocock"
-fork    = "yes"
-
 [handoff]
 url     = "https://github.com/mattpocock/skills"
 path    = "skills/productivity/handoff"

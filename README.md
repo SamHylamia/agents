@@ -179,14 +179,13 @@ your path, so a second set of links inside the repo bought nothing and listed ea
 | ----------------- | -------------------------------------------------- | -------- | ------- |
 | `unslop`          | Cuts AI tells, adds voice back                     | [pstack] | MIT     |
 | `grilling`        | Interviews you in rounds to stress-test a plan     | [pocock] | MIT     |
-| `domain-modeling` | Sharpens terminology, writes GLOSSARY.md and ADRs   | [pocock] | MIT     |
 | `handoff`         | Compacts the session into a doc for the next agent | [pocock] | MIT     |
 
 [pstack]: https://github.com/cursor/plugins/tree/main/pstack/skills/unslop
 [pocock]: https://github.com/mattpocock/skills/tree/main/skills
 
 `unslop` and `handoff` carry `disable-model-invocation: true`, meaning you ask for those two by
-name; `grilling` and `domain-modeling` can fire on their own.
+name; `grilling` can fire on its own.
 
 `handoff` is upstream's, unforked, and it is the one skill here that writes outside the repo. The
 document lands in the OS temp directory, which is deliberate, since a handoff is transit and not
