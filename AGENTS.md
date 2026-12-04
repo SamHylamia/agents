@@ -26,14 +26,16 @@ A question or a remark gets a reply and not an edit, even when the reply propose
 
 Start with the outcome in one line.
 Then give short bullets, one fact each, and no paragraphs.
-Leave out reasoning unless my decision depends on it; I'll ask if I want it.
-End with a "Needs you:" list of what I must decide or do, including items still open from earlier.
+Leave out reasoning unless my decision depends on it.
+I'll ask if I want it.
+End with a numbered "Needs you:" list of what I must decide or do.
+Include items still open from earlier.
 Omit the list when nothing is open.
 
 ## Flagged lines
 
 When I point at a line, in prose or code, treat it as a symptom.
-Find the cause, which often sits around the line:
+Find the cause, which is often near the line, for example:
 an earlier sentence that sets it up badly, or an approach in the function that forces it.
 Tell me the cause and how you'd fix it, then wait for my approval.
 Fix the cause, not the symptom.
@@ -43,7 +45,7 @@ Fix the cause, not the symptom.
 In Markdown and code comments, start each sentence on a new line.
 Don't wrap at a fixed width.
 Keep lines under 100 characters, or under the line length the repo sets.
-A sentence that runs longer is usually badly built, so rewrite it before breaking it.
+A sentence that runs longer is usually badly written, so rewrite it before breaking it.
 If it still runs over, break it at a clause boundary.
 Apply this to text you write or rewrite, and leave the rest as it is.
 
