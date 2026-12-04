@@ -23,7 +23,18 @@ creating a second slug for the same thing.
 
 Make code changes in a worktree at `agent-ws/worktrees/<feature-slug>/` unless I say to work in place,
 even if your harness defaults to another location. The worktree has no `agent-ws/` of its own; use the
-main checkout's. Remove the worktree once the work is complete: merged, or I've said it's done.
+main checkout's. Remove the worktree once the work is complete: merged, or I've said it's done. Once
+it's merged, delete its branch too, locally and on the remote; that remote write needs no say-so.
+
+## Questions versus requests
+
+Change things only when I ask for a change. Questions and remarks get a reply, not an edit, even when
+the reply points to a fix.
+
+- "Remove x" → remove it.
+- "Can this be done?" → say whether and how; don't do it.
+- "Why is this here?" → explain it; don't remove or rewrite it.
+- "This line is awkward" → discuss how to improve it, then wait for my go.
 
 ## Editing prose when I flag something
 
@@ -31,11 +42,12 @@ When I point at a line, treat it as a symptom of the passage, not a one-line fix
 
 - Reread the whole paragraph or section first, and check what it has to do for the reader:
   each term introduced before it is used, every case covered, the order matching what follows.
+- Tell me what's wrong with the passage, the flagged line included, and how you'd fix it.
+  Wait for my go before editing.
 - Rewrite the unit that has the problem, not just the flagged words.
   A patch that fixes the line but leaves the paragraph awkward is not done.
 - After the edit, check that the surrounding text still holds: sentences the change made redundant,
   terms and abbreviations whose first use moved, links and anchors.
-- Tell me what else was wrong besides the line I flagged.
 
 ## Committing and pushing
 
