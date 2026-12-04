@@ -19,6 +19,12 @@ belong here, in `agent-ws/`, or in the skill that uses them.
 Specs live at `agent-ws/features/<feature-slug>/spec.md`. One spec per feature; edit in place rather than
 creating a second slug for the same thing.
 
+## Worktrees
+
+Make code changes in a worktree at `agent-ws/worktrees/<feature-slug>/` unless I say to work in place,
+even if your harness defaults to another location. The worktree has no `agent-ws/` of its own; use the
+main checkout's. Don't remove a worktree or its branch without asking.
+
 ## Editing prose when I flag something
 
 When I point at a line, treat it as a symptom of the passage, not a one-line fix.
