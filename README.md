@@ -176,32 +176,13 @@ your path, so a second set of links inside the repo bought nothing and listed ea
 | `unslop`          | Cuts AI tells, adds voice back                     | [pstack] | MIT     |
 | `grilling`        | Interviews you in rounds to stress-test a plan     | [pocock] | MIT     |
 | `domain-modeling` | Sharpens terminology, writes GLOSSARY.md and ADRs   | [pocock] | MIT     |
-| `grill-with-docs` | Runs the two above together                        | [pocock] | MIT     |
-| `to-spec`         | Writes the conversation up as a spec, no interview | [pocock] | MIT     |
-| `to-qa`           | Writes the grilling session up as a Q&A record     | local    | n/a     |
 | `handoff`         | Compacts the session into a doc for the next agent | [pocock] | MIT     |
 
 [pstack]: https://github.com/cursor/plugins/tree/main/pstack/skills/unslop
 [pocock]: https://github.com/mattpocock/skills/tree/main/skills
 
-`grill-with-docs` is a two-line skill whose whole body is "invoke `grilling` and
-`domain-modeling`", so both have to be installed for it to do anything. It, `to-spec`, `to-qa`,
-and `handoff` carry `disable-model-invocation: true`, meaning you ask for those four by name;
-`grilling` and `domain-modeling` can fire on their own.
-
-`to-spec` is deliberately forked from upstream. There it files the spec in an issue tracker,
-which takes a `setup-matt-pocock-skills` skill this repo does not collect; here it writes
-`agent-ws/features/<feature>/spec.md` in the target repo and files nothing. It is marked
-`fork = "yes"`, so `update.sh` shows its diff without ever reverting the fork.
-
-`to-qa` is written here rather than collected. Nothing upstream records a grilling session, and
-the two skills that come closest point the wrong way. Matt's `to-questionnaire` sends questions
-out to someone who knows more than you do, and swe-workflow's `log-decisions` keeps a journal as
-you work instead of reading one back off a finished session. `to-qa` is the other half of
-`to-spec`. Run after the same grilling, it writes `agent-ws/features/<feature>/qa.md` beside the
-spec, one entry per question with the options offered, what was recommended, and what you took.
-The spec says what is being built. The Q&A record says what else was on the table. Re-grill the
-same feature later and it appends a session rather than rewriting the old one.
+`unslop` and `handoff` carry `disable-model-invocation: true`, meaning you ask for those two by
+name; `grilling` and `domain-modeling` can fire on their own.
 
 `handoff` is upstream's, unforked, and it is the one skill here that writes outside the repo. The
 document lands in the OS temp directory, which is deliberate, since a handoff is transit and not
