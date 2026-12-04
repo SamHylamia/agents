@@ -187,9 +187,10 @@ your path, so a second set of links inside the repo bought nothing and listed ea
 `unslop` and `handoff` carry `disable-model-invocation: true`, meaning you ask for those two by
 name; `grilling` can fire on its own.
 
-`handoff` is upstream's, unforked, and it is the one skill here that writes outside the repo. The
-document lands in the OS temp directory, which is deliberate, since a handoff is transit and not
-something you maintain. Ask for the path and copy it somewhere durable if the next session is not
-starting soon, because some environments clear temp between runs. Reach for it only when the work
-has to travel, to another harness, another directory, a colleague, or a side task you fork off
-while staying in your own session. Everything else at a phase boundary is `/compact`.
+`handoff` is forked from upstream, which saves the document to the OS temp directory. Here it
+goes to `agent-ws/handoffs/` in the repo, so it survives a reboot and sits next to the plans and
+specs it points to. Each handoff ends by telling its reader to move it to `agent-ws/handoffs/done/`
+once read, so the folder holds only handoffs nobody has picked up. The fork also drops ADRs from
+the artifacts it references instead of copying. Reach for it only when the work has to travel,
+to another harness, another directory, or a side task you fork off while staying in your own
+session. Everything else at a phase boundary is `/compact`.
