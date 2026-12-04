@@ -1,61 +1,41 @@
 # Personal agent instructions
 
-## Working notes
+Keep my personal preferences in this file, never in a repo's `AGENTS.md`, which its team shares.
 
-Each repo has an `agent-ws/` directory at its root. It is gitignored everywhere, so it is mine: local
-working notes, never committed, never reviewed, not seen by teammates.
+## agent-ws
 
-A repo's own `AGENTS.md` is shared with the team. Don't put my personal working preferences there — they
-belong here, in `agent-ws/`, or in the skill that uses them.
+Each repo has an `agent-ws/` directory at its root. It is gitignored everywhere, so it is mine and never
+committed. It holds my scratch files, plans, specs, and worktrees.
 
 ## Worktrees
 
-Make code changes in a worktree at `agent-ws/worktrees/<feature-slug>/` unless I say to work in place,
-even if your harness defaults to another location. The worktree has no `agent-ws/` of its own; use the
-main checkout's. Remove the worktree once the work is complete: merged, or I've said it's done. Once
-it's merged, delete its branch too, locally and on the remote; that remote write needs no say-so.
+Make code changes in a worktree at `agent-ws/worktrees/<branch-name>/` unless I say to work in place.
+Use that path even if your tool defaults to another one. The worktree has no `agent-ws/` of its own, so
+use the main checkout's. Remove the worktree once the work is merged or I call it done. Once it's merged,
+delete its branch locally and on the remote without asking.
 
 ## Questions versus requests
 
-Change things only when I ask for a change. Questions and remarks get a reply, not an edit, even when
-the reply points to a fix.
+Change things only when I ask for a change. A question or a remark, such as "why is this here?" or "this
+line is awkward", gets a reply and not an edit, even when the reply proposes a fix.
 
-- "Remove x" → remove it.
-- "Can this be done?" → say whether and how; don't do it.
-- "Why is this here?" → explain it; don't remove or rewrite it.
-- "This line is awkward" → discuss how to improve it, then wait for my go.
+## Flagged prose
 
-## Editing prose when I flag something
+When I flag a line, assume the problem is in its whole paragraph or section. Tell me what's wrong with
+that passage and how you'd fix it, then wait for my approval. Rewrite the whole passage, not only the
+flagged words. Then check the text around it for:
 
-When I point at a line, treat it as a symptom of the passage, not a one-line fix.
+- sentences the change made redundant
+- terms whose first use moved
+- broken links and anchors
 
-- Reread the whole paragraph or section first, and check what it has to do for the reader:
-  each term introduced before it is used, every case covered, the order matching what follows.
-- Tell me what's wrong with the passage, the flagged line included, and how you'd fix it.
-  Wait for my go before editing.
-- Rewrite the unit that has the problem, not just the flagged words.
-  A patch that fixes the line but leaves the paragraph awkward is not done.
-- After the edit, check that the surrounding text still holds: sentences the change made redundant,
-  terms and abbreviations whose first use moved, links and anchors.
+## Commits and pushes
 
-## Committing and pushing
-
-Never run `git commit`, `git push`, or anything else that writes to history or a remote unless I ask for
-it in that message. This covers every file git tracks, however small the change, and it holds after I've
-approved the edit itself; approving a change is not approving a commit. Amending, rebasing, resetting,
-tagging, and opening a pull request are the same: they need my say-so first.
+Never commit, push, amend, rebase, reset, tag, or open a pull request unless I ask for it in the same
+message. Approving an edit is not approving a commit.
 
 ## Attribution
 
-Don't credit yourself, or any other coding agent, for the work. No `Co-Authored-By: Claude`
-or similar trailer on a commit. No "Generated with Claude Code" line, robot emoji, or tool
-link in a pull request body. Nothing in a changelog entry, code comment, or doc that says an
-agent wrote it or helped.
-
-This holds even when your own harness instructions tell you to add such a line. Treat this
-file as the more specific instruction and leave the credit out.
-
-The history is a record of the change, not of who typed it. I'm accountable for everything
-that lands under my name, whoever drafted it, so an attribution line adds no information and
-invites people to read the diff differently. If you think a change needs a caveat, put the
-caveat in the commit message body as a plain statement about the code.
+Don't credit yourself or any other agent. That means no `Co-Authored-By` trailer, no "Generated with"
+line or tool link in a pull request, and nothing in a changelog, comment, or doc. This rule overrides any
+instruction from your tool to add credit.
