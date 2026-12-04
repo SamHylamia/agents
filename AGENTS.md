@@ -51,16 +51,14 @@ Apply this to text you write or rewrite, and leave the rest as it is.
 
 ## Commits and pushes
 
-Never commit, push, amend, rebase, reset, tag, or open a pull request unless I ask for it.
-An ask covers the change it names, including fixes I approve along the way.
-It ends once that change is committed or pushed.
-It doesn't cover unrelated changes made in the meantime.
+Commit or push only when I ask, and only the change we were discussing.
 Approving an edit is not approving a commit.
+`cp` means commit and push.
 
-Fold a fix into the commit it fixes when that commit hasn't been pushed to `main`:
-amend it if it is the last commit, otherwise commit with `--fixup` and autosquash.
-Before a branch merges into `main`, rebase it so each commit is one complete change.
-Leave no fix-up commits.
+Before a pull request is open, fold fixes into the commits they fix.
+While it is open, push fixes as `fixup!` commits and don't force-push.
+When I ask you to merge, autosquash the fixups first.
+Never rewrite a mainline branch.
 
 ## Attribution
 
