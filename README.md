@@ -66,6 +66,11 @@ disagree on the name, so the installer links the same file under two names:
 | `~/.claude/CLAUDE.md`                | Claude Code |
 | `~/.copilot/copilot-instructions.md` | Copilot     |
 
+`AGENTS.md` keeps personal notes in an `agent-ws/` directory at each repo's root, so the same
+install adds `/agent-ws/` to git's global excludes file. That is the file `core.excludesFile`
+names, or `~/.config/git/ignore` when it is unset. The leading slash matches the directory at a
+repo's root only. `--uninstall` takes the line out again.
+
 `--project` never writes AGENTS.md. A project's `AGENTS.md` belongs to that project and its
 team, and these are my personal instructions, so mixing the two would be wrong.
 

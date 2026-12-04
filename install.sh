@@ -159,6 +159,53 @@ install_agents_md() {
   printf '%sAGENTS.md%s\n' "$C_BLD" "$C_OFF"
   link_path "$claude_root/CLAUDE.md"                 "$AGENTS_FILE"
   link_path "$copilot_root/copilot-instructions.md"  "$AGENTS_FILE"
+  ignore_agent_ws
+}
+
+# AGENTS.md keeps personal notes in agent-ws/ at each repo's root, so ignore
+# that directory in every repo through git's global excludes file. The leading
+# slash anchors the pattern to the repo root.
+AGENT_WS_PATTERN=/agent-ws/
+
+global_excludes_file() {
+  local f
+  f="$(git config --global --get core.excludesFile 2>/dev/null)" || f=
+  case "$f" in
+    "") printf '%s/git/ignore\n' "${XDG_CONFIG_HOME:-$HOME/.config}" ;;
+    "~/"*) printf '%s/%s\n' "$HOME" "${f#\~/}" ;;
+    *) printf '%s\n' "$f" ;;
+  esac
+}
+
+ignore_agent_ws() {
+  command -v git >/dev/null || { warn "git not found, not ignoring agent-ws/"; return; }
+  local file; file="$(global_excludes_file)"
+
+  if [ "$UNINSTALL" -eq 1 ]; then
+    [ -f "$file" ] && grep -qxF "$AGENT_WS_PATTERN" "$file" || return 0
+    if [ "$DRY" -eq 1 ]; then
+      printf '%s  would: remove %s from %s%s\n' "$C_DIM" "$AGENT_WS_PATTERN" "$file" "$C_OFF"
+    else
+      local tmp; tmp="$(mktemp)"
+      grep -vxF "$AGENT_WS_PATTERN" "$file" > "$tmp" || true
+      cat "$tmp" > "$file"; rm -f "$tmp"
+    fi
+    printf '  %sremoved%s   %s from %s\n' "$C_GRN" "$C_OFF" "$AGENT_WS_PATTERN" "$file"
+    return
+  fi
+
+  if [ -f "$file" ] && grep -qxF "$AGENT_WS_PATTERN" "$file"; then
+    printf '  %sok%s        %s in %s\n' "$C_DIM" "$C_OFF" "$AGENT_WS_PATTERN" "$file"; return
+  fi
+  run mkdir -p "$(dirname "$file")"
+  if [ "$DRY" -eq 1 ]; then
+    printf '%s  would: append %s to %s%s\n' "$C_DIM" "$AGENT_WS_PATTERN" "$file" "$C_OFF"
+  else
+    # Start on a fresh line if the file does not end with one.
+    if [ -s "$file" ] && [ -n "$(tail -c1 "$file")" ]; then printf '\n' >> "$file"; fi
+    printf '%s\n' "$AGENT_WS_PATTERN" >> "$file"
+  fi
+  printf '  %signored%s   %s in %s\n' "$C_GRN" "$C_OFF" "$AGENT_WS_PATTERN" "$file"
 }
 
 install_global() {
