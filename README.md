@@ -52,6 +52,10 @@ The installer replaces a symlink only when it already points into this checkout 
 dangles, which is what a renamed or moved clone leaves behind. A live link to somewhere
 else, or a real file, gets a warning and stays put.
 
+A global install, or uninstall, that touches skills also prunes links left by skills this
+checkout has dropped: any dangling link in the skills directories that points under `skills/`
+here. Dangling links to anywhere else are left alone.
+
 ## AGENTS.md
 
 No agent reads a file called `AGENTS.md` from your home directory, and the two of them

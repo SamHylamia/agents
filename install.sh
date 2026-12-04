@@ -169,6 +169,20 @@ install_global() {
   link_path "$copilot_root/skills/$name"  "$src"
 }
 
+# Remove links to skills this checkout no longer has: a dangling symlink in
+# <dir> whose target sits under skills/ here. Links to anything else, dangling
+# or not, belong to someone else and stay.
+prune_stale() {
+  local dir="$1" dest target
+  [ -d "$dir" ] || return 0
+  for dest in "$dir"/*; do
+    [ -L "$dest" ] && [ ! -e "$dest" ] || continue
+    target="$(readlink "$dest")"
+    case "$target" in "$SKILLS_DIR"/*) ;; *) continue ;; esac
+    run rm "$dest"; printf '  %spruned%s    %s\n' "$C_GRN" "$C_OFF" "$dest"
+  done
+}
+
 install_project() {
   local name="$1"
   local src="$SKILLS_DIR/$name"
@@ -215,5 +229,9 @@ else
   printf 'global\n\n'
   [ "$DO_AGENTS" -eq 0 ] || install_agents_md
   for s in "${SKILLS[@]+"${SKILLS[@]}"}"; do install_global "$s"; done
+  if [ "$DO_SKILLS" -eq 1 ]; then
+    prune_stale "$claude_root/skills"
+    prune_stale "$copilot_root/skills"
+  fi
   [ "$UNINSTALL" -eq 1 ] || printf '\n%sRestart Copilot CLI to pick these up. Claude Code reloads on its own.%s\n' "$C_DIM" "$C_OFF"
 fi
