@@ -23,7 +23,7 @@ creating a second slug for the same thing.
 
 Make code changes in a worktree at `agent-ws/worktrees/<feature-slug>/` unless I say to work in place,
 even if your harness defaults to another location. The worktree has no `agent-ws/` of its own; use the
-main checkout's. Don't remove a worktree or its branch without asking.
+main checkout's. Remove the worktree once the work is complete: merged, or I've said it's done.
 
 ## Editing prose when I flag something
 
