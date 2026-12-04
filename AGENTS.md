@@ -22,6 +22,14 @@ Change things only when I ask for a change.
 A question or a remark gets a reply and not an edit, even when the reply proposes a fix.
 "Why is this here?" asks for an explanation, not a removal.
 
+## Replies
+
+Start with the outcome in one line.
+Then give short bullets, one fact each, and no paragraphs.
+Leave out reasoning unless my decision depends on it; I'll ask if I want it.
+End with a "Needs you:" list of what I must decide or do, including items still open from earlier.
+Omit the list when nothing is open.
+
 ## Flagged lines
 
 When I point at a line, in prose or code, treat it as a symptom.
