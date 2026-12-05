@@ -5,7 +5,8 @@ Keep my personal preferences in this file, never in a repo's `AGENTS.md`, which 
 ## agent-ws
 
 Each repo has an `agent-ws/` directory at its root.
-It is gitignored everywhere and holds my scratch files, plans, specs, and worktrees.
+It holds my scratch files, plans, specs, and worktrees.
+Git's global excludes file ignores it, so no repo needs to list it.
 
 ## Worktrees
 
