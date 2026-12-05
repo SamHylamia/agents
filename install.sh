@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Link AGENTS.md and skills into the places Claude Code and GitHub Copilot read
+# Link instructions.md and skills into the places Claude Code and GitHub Copilot read
 # from.
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib/common.sh"
@@ -11,29 +11,29 @@ UNINSTALL=0
 DUPLICATE=0
 UPDATE=0
 DO_SKILLS=1
-DO_AGENTS=1
+DO_INSTRUCTIONS=1
 
 usage() {
   cat <<'EOF'
 usage: install.sh [options] [skill...]
 
-With no skill names, installs AGENTS.md and every skill under skills/.
-Naming skills installs only those, leaving AGENTS.md alone.
+With no skill names, installs instructions.md and every skill under skills/.
+Naming skills installs only those, leaving instructions.md alone.
 
 options:
-  --update, -u     fast-forward this checkout from origin before installing
-  --agents-only    install AGENTS.md, no skills
-  --skills-only    install skills, leave AGENTS.md alone
-  --project PATH   install into a project repo instead of your home directory
-  --duplicate      project mode: write two real copies instead of a symlink
-  --uninstall      remove what a matching install would have created
-  --dry-run, -n    print what would happen, change nothing
-  --list, -l       list collected skills and exit
-  --help, -h       this text
+  --update, -u         fast-forward this checkout from origin before installing
+  --instructions-only  install instructions.md, no skills (alias: --agents-only)
+  --skills-only        install skills, leave instructions.md alone
+  --project PATH       install into a project repo instead of your home directory
+  --duplicate          project mode: write two real copies instead of a symlink
+  --uninstall          remove what a matching install would have created
+  --dry-run, -n        print what would happen, change nothing
+  --list, -l           list collected skills and exit
+  --help, -h           this text
 
 global targets (default):
-  ~/.claude/CLAUDE.md                   Claude Code       <- AGENTS.md
-  ~/.copilot/copilot-instructions.md    Copilot           <- AGENTS.md
+  ~/.claude/CLAUDE.md                   Claude Code       <- instructions.md
+  ~/.copilot/copilot-instructions.md    Copilot           <- instructions.md
   ~/.claude/skills                      Claude Code
   ~/.copilot/skills                     Copilot
 
@@ -43,7 +43,7 @@ project targets (--project):
   <proj>/.github/skills/<name>/   real files, committed
   <proj>/.claude/skills/<name>    relative symlink to the above
 
-AGENTS.md is personal, so project mode never writes it.
+instructions.md is personal, so project mode never writes it.
 EOF
 }
 
@@ -51,8 +51,8 @@ args=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --update|-u) UPDATE=1; shift ;;
-    --agents-only) DO_SKILLS=0; shift ;;
-    --skills-only) DO_AGENTS=0; shift ;;
+    --instructions-only|--agents-only) DO_SKILLS=0; shift ;;
+    --skills-only) DO_INSTRUCTIONS=0; shift ;;
     --project)   PROJECT="${2:-}"; MODE=project; [ -n "$PROJECT" ] || die "--project needs a path"; shift 2 ;;
     --duplicate) DUPLICATE=1; shift ;;
     --uninstall) UNINSTALL=1; shift ;;
@@ -64,10 +64,10 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-[ "$DO_SKILLS" -eq 1 ] || [ "$DO_AGENTS" -eq 1 ] || die "--agents-only and --skills-only cancel each other out"
+[ "$DO_SKILLS" -eq 1 ] || [ "$DO_INSTRUCTIONS" -eq 1 ] || die "--instructions-only and --skills-only cancel each other out"
 
 # Naming skills is a request for those skills, not for the instruction file.
-[ ${#args[@]} -eq 0 ] || DO_AGENTS=0
+[ ${#args[@]} -eq 0 ] || DO_INSTRUCTIONS=0
 
 # Never discard local edits: this checkout is also where skills get authored.
 update_checkout() {
@@ -153,16 +153,16 @@ link_path() {
   printf '  %slinked%s    %s %s->%s %s\n' "$C_GRN" "$C_OFF" "$dest" "$C_DIM" "$C_OFF" "$src"
 }
 
-# Each agent reads a different filename, so the same AGENTS.md gets two names.
-install_agents_md() {
-  [ -f "$AGENTS_FILE" ] || die "no AGENTS.md in $REPO_ROOT"
-  printf '%sAGENTS.md%s\n' "$C_BLD" "$C_OFF"
-  link_path "$claude_root/CLAUDE.md"                 "$AGENTS_FILE"
-  link_path "$copilot_root/copilot-instructions.md"  "$AGENTS_FILE"
+# Each agent reads a different filename, so the same instructions.md gets two names.
+install_instructions() {
+  [ -f "$INSTRUCTIONS_FILE" ] || die "no instructions.md in $REPO_ROOT"
+  printf '%sinstructions.md%s\n' "$C_BLD" "$C_OFF"
+  link_path "$claude_root/CLAUDE.md"                 "$INSTRUCTIONS_FILE"
+  link_path "$copilot_root/copilot-instructions.md"  "$INSTRUCTIONS_FILE"
   ignore_agent_ws
 }
 
-# AGENTS.md keeps personal notes in agent-ws/ at each repo's root, so ignore
+# instructions.md keeps personal notes in agent-ws/ at each repo's root, so ignore
 # that directory in every repo through git's global excludes file. The leading
 # slash anchors the pattern to the repo root.
 AGENT_WS_PATTERN=/agent-ws/
@@ -267,14 +267,14 @@ if [ "$MODE" = project ]; then
   PROJECT="$(cd "$PROJECT" && pwd)"
   printf 'project %s\n\n' "$PROJECT"
   if [ "$DO_SKILLS" -eq 0 ]; then
-    die "AGENTS.md is personal, so --agents-only has nothing to do in project mode"
+    die "instructions.md is personal, so --instructions-only has nothing to do in project mode"
   fi
-  [ "$DO_AGENTS" -eq 0 ] || printf '%sAGENTS.md is personal, skipping it here.%s\n\n' "$C_DIM" "$C_OFF"
+  [ "$DO_INSTRUCTIONS" -eq 0 ] || printf '%sinstructions.md is personal, skipping it here.%s\n\n' "$C_DIM" "$C_OFF"
   for s in "${SKILLS[@]}"; do install_project "$s"; done
   [ "$UNINSTALL" -eq 1 ] || printf '\n%sCommit .github/skills and .claude/skills so teammates get them.%s\n' "$C_DIM" "$C_OFF"
 else
   printf 'global\n\n'
-  [ "$DO_AGENTS" -eq 0 ] || install_agents_md
+  [ "$DO_INSTRUCTIONS" -eq 0 ] || install_instructions
   for s in "${SKILLS[@]+"${SKILLS[@]}"}"; do install_global "$s"; done
   if [ "$DO_SKILLS" -eq 1 ]; then
     prune_stale "$claude_root/skills"

@@ -3,7 +3,7 @@
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SKILLS_DIR="$REPO_ROOT/skills"
 SOURCES_FILE="$REPO_ROOT/sources.toml"
-AGENTS_FILE="$REPO_ROOT/AGENTS.md"
+INSTRUCTIONS_FILE="$REPO_ROOT/instructions.md"
 
 # Git Bash's `ln -s` silently copies instead of linking unless told otherwise.
 # Ask for real symlinks and fail loudly when Windows refuses them (Developer

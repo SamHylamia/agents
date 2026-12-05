@@ -3,11 +3,12 @@
 My coding-agent configuration in one place, readable by Claude Code and GitHub Copilot
 (CLI and VS Code). Two things live here:
 
-- `AGENTS.md`, the personal instruction file every agent gets.
+- `instructions.md`, the personal instruction file every agent gets.
 - `skills/`, one directory per skill, each holding a `SKILL.md`.
 
 ```
-AGENTS.md
+AGENTS.md          guide for agents working on this repo
+instructions.md
 skills/
   unslop/
     SKILL.md
@@ -36,17 +37,17 @@ will never discard your edits to pick up someone else's.
 ## Usage
 
 ```sh
-./install.sh                       # AGENTS.md and every skill, for your user
-./install.sh unslop                # one skill, AGENTS.md untouched
-./install.sh --agents-only         # AGENTS.md alone
+./install.sh                       # instructions.md and every skill, for your user
+./install.sh unslop                # one skill, instructions.md untouched
+./install.sh --instructions-only   # instructions.md alone
 ./install.sh --skills-only         # skills alone
 ./install.sh --project ~/work/api  # vendor skills into a project repo
 ./install.sh --dry-run             # print the plan, change nothing
 ./install.sh --uninstall           # undo
 ```
 
-Naming skills on the command line means you want those skills, so AGENTS.md is left alone
-in that case.
+Naming skills on the command line means you want those skills, so instructions.md is left
+alone in that case.
 
 The installer replaces a symlink only when it already points into this checkout or when it
 dangles, which is what a renamed or moved clone leaves behind. A live link to somewhere
@@ -56,23 +57,23 @@ A global install, or uninstall, that touches skills also prunes links left by sk
 checkout has dropped: any dangling link in the skills directories that points under `skills/`
 here. Dangling links to anywhere else are left alone.
 
-## AGENTS.md
+## instructions.md
 
-No agent reads a file called `AGENTS.md` from your home directory, and the two of them
-disagree on the name, so the installer links the same file under two names:
+Claude Code and Copilot read personal instructions from different filenames.
+The installer links the same file under both:
 
 | Target                               | Read by     |
 | ------------------------------------ | ----------- |
 | `~/.claude/CLAUDE.md`                | Claude Code |
 | `~/.copilot/copilot-instructions.md` | Copilot     |
 
-`AGENTS.md` keeps personal notes in an `agent-ws/` directory at each repo's root, so the same
-install adds `/agent-ws/` to git's global excludes file. That is the file `core.excludesFile`
+`instructions.md` keeps personal notes in an `agent-ws/` directory at each repo's root, so the
+same install adds `/agent-ws/` to git's global excludes file. That is the file `core.excludesFile`
 names, or `~/.config/git/ignore` when it is unset. The leading slash matches the directory at a
 repo's root only. `--uninstall` takes the line out again.
 
-`--project` never writes AGENTS.md. A project's `AGENTS.md` belongs to that project and its
-team, and these are my personal instructions, so mixing the two would be wrong.
+`--project` never writes `instructions.md`.
+A project's `AGENTS.md` belongs to its team, and these instructions are personal.
 
 ## Skill install targets
 
@@ -172,8 +173,8 @@ Public sources need no auth. To pull a skill out of a private repo, set `GITHUB_
 
 ## Working in this repo
 
-`AGENTS.md` at the root is picked up as project context, which is a useful side effect: you see
-what you are about to install.
+`AGENTS.md` at the root is this repo's own guide for agents.
+It holds only what an agent could not work out from the files themselves.
 
 There is no `.claude/skills/` here. A global install already puts every skill in this repo on
 your path, so a second set of links inside the repo bought nothing and listed each skill twice.
