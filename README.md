@@ -194,7 +194,8 @@ your path, so a second set of links inside the repo bought nothing and listed ea
 `unslop` and `grilling` can fire on their own.
 
 `unslop` is forked from upstream, which disables model invocation.
-Here agents may invoke it, and `instructions.md` tells them to whenever they write Markdown.
+Here agents may invoke it.
+`instructions.md` tells them to run it on any prose they save or publish.
 
 `handoff` is forked from upstream, which saves the document to the OS temp directory. Here it
 goes to `agent-ws/handoffs/` in the repo, so it survives a reboot and sits next to the plans and

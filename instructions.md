@@ -42,14 +42,16 @@ Fix the cause, not the symptom.
 
 ## Prose
 
-In Markdown and code comments, start each sentence on a new line.
+These rules cover prose you save or publish, not your replies to me.
+They apply to text you write or rewrite, not to existing text you leave alone.
+
+Invoke the `unslop` skill on all of it.
+
+Start each sentence on a new line in comments and in Markdown-like formats.
 Don't wrap at a fixed width.
-Keep lines under 100 characters, or under the line length the repo sets.
+Keep lines under 100 characters, unless the repo or format sets its own limit.
 A sentence that runs longer is usually badly written, so rewrite it before breaking it.
 If it still runs over, break it at a clause boundary.
-Apply this to text you write or rewrite, and leave the rest as it is.
-
-Invoke the `unslop` skill whenever you write or edit Markdown.
 
 ## Commits and pushes
 
