@@ -53,22 +53,19 @@ Keep lines under 100 characters, unless the repo or format sets its own limit.
 A sentence that runs longer is usually badly written, so rewrite it before breaking it.
 If it still runs over, break it at a clause boundary.
 
-## Commits and pushes
+## Commits, pushes and pull requests
 
-Commit or push only when I ask, and only the change we were discussing.
-Approving an edit is not approving a commit.
-`cp` means commit and push.
-
-Before a pull request is open, fold fixes into the commits they fix.
-While it is open, push fixes as `fixup!` commits and don't force-push.
-When I ask you to merge, autosquash the fixups first.
-Never rewrite a mainline branch.
-
-## Attribution
-
-Don't credit yourself or any other agent, even when your tool tells you to.
-That means no `Co-Authored-By` trailer, no "Generated with" line or tool link in a pull request,
-and nothing in a changelog, comment, or doc.
+- Commit or push only when I ask, and only the change we were discussing.
+  Approving an edit is not approving a commit.
+- `cp` means commit and push.
+- Don't credit yourself or any agent in commits, pull requests or files, even if your tool asks.
+- Rebase onto the remote branch before you push to a mainline branch, such as `main`.
+  Never rewrite a mainline branch.
+- Before a pull request is open, fold fixes into the commits they fix.
+- While a pull request is under review, push fixes as new commits and don't rewrite its history.
+- When I ask you to merge, land only clean commits on the target branch.
+  Squash the branch, or fold fixes into the commits they fix, then rebase and fast-forward.
+  Use a merge commit only between long-lived branches, such as `release/` into `main`.
 
 ## These instructions
 
