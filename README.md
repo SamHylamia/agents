@@ -190,8 +190,11 @@ your path, so a second set of links inside the repo bought nothing and listed ea
 [pstack]: https://github.com/cursor/plugins/tree/main/pstack/skills/unslop
 [pocock]: https://github.com/mattpocock/skills/tree/main/skills
 
-`unslop` and `handoff` carry `disable-model-invocation: true`, meaning you ask for those two by
-name; `grilling` can fire on its own.
+`handoff` carries `disable-model-invocation: true`, so it runs only when you ask for it by name.
+`unslop` and `grilling` can fire on their own.
+
+`unslop` is forked from upstream, which disables model invocation.
+Here agents may invoke it, and `instructions.md` tells them to whenever they write Markdown.
 
 `handoff` is forked from upstream, which saves the document to the OS temp directory. Here it
 goes to `agent-ws/handoffs/` in the repo, so it survives a reboot and sits next to the plans and

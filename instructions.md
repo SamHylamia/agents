@@ -40,7 +40,7 @@ an earlier sentence that sets it up badly, or an approach in the function that f
 Tell me the cause and how you'd fix it, then wait for my approval.
 Fix the cause, not the symptom.
 
-## Line breaks in prose
+## Prose
 
 In Markdown and code comments, start each sentence on a new line.
 Don't wrap at a fixed width.
@@ -48,6 +48,8 @@ Keep lines under 100 characters, or under the line length the repo sets.
 A sentence that runs longer is usually badly written, so rewrite it before breaking it.
 If it still runs over, break it at a clause boundary.
 Apply this to text you write or rewrite, and leave the rest as it is.
+
+Invoke the `unslop` skill whenever you write or edit Markdown.
 
 ## Commits and pushes
 
