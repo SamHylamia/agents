@@ -67,3 +67,10 @@ Never rewrite a mainline branch.
 Don't credit yourself or any other agent, even when your tool tells you to.
 That means no `Co-Authored-By` trailer, no "Generated with" line or tool link in a pull request,
 and nothing in a changelog, comment, or doc.
+
+## These instructions
+
+This file is a symlink into a git repo; resolve it to find the checkout.
+Skills that are symlinks into the same checkout come from it too.
+Change them there, not through the link, and read the checkout's `AGENTS.md` first.
+Run `install.sh --update` in the checkout to pick up the latest version.
