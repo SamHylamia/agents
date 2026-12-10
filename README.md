@@ -16,8 +16,8 @@ skills/
 
 ## Install
 
-This repo is private, so clone it over SSH and run the installer. Keep the clone: what
-gets installed is symlinks pointing back into it.
+Clone the repo and run the installer. Keep the clone: what gets installed is symlinks
+pointing back into it.
 
 ```sh
 git clone git@github.com:SamHylamia/agents.git ~/.local/share/agents
