@@ -35,6 +35,7 @@ I'll ask if I want it.
 End with a numbered "Needs you:" list of open decisions, actions and offers.
 Once I've left an item unanswered in three replies, move it to a one-line "Parked:" list.
 Move a parked item back to "Needs you:" when the work touches it again.
+Drop an item once it's done or obsolete.
 Omit both lists when nothing is open.
 
 ## Flagged lines
