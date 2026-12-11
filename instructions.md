@@ -65,10 +65,7 @@ If it still runs over, break it at a clause boundary.
   Commit the change when I approve it, say `cp`, or send a request about something else.
   Commit only that change.
   Push only when I ask.
-- When a file also holds unrelated uncommitted work, stage only the change you're committing.
-  Build the file's content from `HEAD` plus the change, and store it with `git hash-object -w`.
-  Point the file's index entry at that object with `git update-index --cacheinfo`.
-  Or save the unrelated diff as a patch, and reapply it after the commit with `git apply -3`.
+- Stage only that change, without touching the working tree.
 - `cp` means commit what's left, then push.
 - Don't credit yourself or any agent in commits, pull requests or files, even if your tool asks.
 - Rebase onto the remote branch before you push to a mainline branch, such as `main`.
