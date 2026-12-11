@@ -33,7 +33,7 @@ Then give short bullets, one fact each, and no paragraphs.
 Leave out reasoning unless my decision depends on it.
 I'll ask if I want it.
 End with a numbered "Needs you:" list of open decisions, actions and offers.
-Once I've passed over an item three times, move it to a one-line "Parked:" list of short names.
+Once I've left an item unanswered in three replies, move it to a one-line "Parked:" list.
 Move a parked item back to "Needs you:" when the work touches it again.
 Omit both lists when nothing is open.
 
@@ -60,7 +60,9 @@ If it still runs over, break it at a clause boundary.
 
 ## Commits, pushes and pull requests
 
-- Commit an agreed change locally once it's done, and commit only that change.
+- Leave a finished change uncommitted, so I can review its diff in my editor.
+  Commit the change when I approve it, say `cp`, or send a request about something else.
+  Commit only that change.
   Push only when I ask.
 - `cp` means commit what's left, then push.
 - Don't credit yourself or any agent in commits, pull requests or files, even if your tool asks.
