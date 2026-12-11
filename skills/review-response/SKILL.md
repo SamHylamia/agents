@@ -49,7 +49,7 @@ When I lose track, restate the comment and the text or code it questions.
 - For a behavior change, add or adjust a test that covers it.
 - Validate the narrowest way first (the changed unit's build, tests and lint, or the doc checks),
   then the repo's full checks before committing.
-- Commit and push only when I say so in that message. That includes amends and rebases.
+- Push only when I say so in that message.
 - Stacked branches: make each change on the branch that owns it.
   Use a worktree when the main checkout holds other work.
   Rebase the branch above with `git rebase --onto <new base> <old base>`.

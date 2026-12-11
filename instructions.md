@@ -57,12 +57,11 @@ If it still runs over, break it at a clause boundary.
 
 ## Commits, pushes and pull requests
 
-- Commit or push only when I ask, and only the change we were discussing.
-  Approving an edit is not approving a commit.
-- `cp` means commit and push.
+- Commit an agreed change locally once it's done, and commit only that change.
+  Push only when I ask.
 - Don't credit yourself or any agent in commits, pull requests or files, even if your tool asks.
 - Rebase onto the remote branch before you push to a mainline branch, such as `main`.
-  Never rewrite a mainline branch.
+  Never rewrite a mainline branch without my explicit request.
 - Before a pull request is open, fold fixes into the commits they fix.
 - While a pull request is under review, push fixes as new commits and don't rewrite its history.
 - When I ask you to merge, land only clean commits on the target branch.
