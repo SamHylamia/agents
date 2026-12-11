@@ -9,6 +9,8 @@ It holds my scratch files, plans, specs, and worktrees.
 Git's global excludes file ignores it, so no repo needs to list it.
 If `agent-ws/AGENTS.md` exists, read it.
 Its rules override this file for that repo.
+On a complex task, keep the plan and its progress in `agent-ws/plans/<topic>.md`.
+Point to that file in your replies, so I can find where the work stands.
 
 ## Worktrees
 
@@ -30,9 +32,10 @@ Start with the outcome in one line.
 Then give short bullets, one fact each, and no paragraphs.
 Leave out reasoning unless my decision depends on it.
 I'll ask if I want it.
-End with a numbered "Needs you:" list of what I must decide or do.
-Include items still open from earlier.
-Omit the list when nothing is open.
+End with a numbered "Needs you:" list of open decisions, actions and offers.
+Once I've passed over an item three times, move it to a one-line "Parked:" list of short names.
+Move a parked item back to "Needs you:" when the work touches it again.
+Omit both lists when nothing is open.
 
 ## Flagged lines
 
