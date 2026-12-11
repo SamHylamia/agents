@@ -59,6 +59,7 @@ If it still runs over, break it at a clause boundary.
 
 - Commit an agreed change locally once it's done, and commit only that change.
   Push only when I ask.
+- `cp` means commit what's left, then push.
 - Don't credit yourself or any agent in commits, pull requests or files, even if your tool asks.
 - Rebase onto the remote branch before you push to a mainline branch, such as `main`.
   Never rewrite a mainline branch without my explicit request.
