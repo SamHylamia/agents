@@ -7,12 +7,13 @@ Keep my personal preferences in this file, never in a repo's `AGENTS.md`, which 
 Each repo has an `agent-ws/` directory at its root.
 It holds my scratch files, plans, specs, and worktrees.
 Git's global excludes file ignores it, so no repo needs to list it.
+If `agent-ws/AGENTS.md` exists, read it.
+Its rules override this file for that repo.
 
 ## Worktrees
 
-Make code changes in a worktree at `agent-ws/worktrees/<branch-name>/`.
+When you create a worktree, put it at `agent-ws/worktrees/<branch-name>/`.
 Use that path even if your tool defaults to another one.
-Work in place only when I say so.
 The worktree has no `agent-ws/` of its own, so use the main checkout's.
 Remove the worktree once the work is merged or I call it done.
 Once it's merged, delete its branch locally and on the remote without asking.
