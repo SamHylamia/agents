@@ -38,6 +38,10 @@ Move a parked item back to "Needs you:" when the work touches it again.
 Drop an item once it's done or obsolete.
 Omit both lists when nothing is open.
 
+While background work is still running, send at most a one-line status.
+Keep the full format and both lists for the report at the end of the work.
+Send that report earlier only when the work can't continue without my answer.
+
 ## Flagged lines
 
 When I point at a line, in prose or code, treat it as a symptom.
