@@ -32,6 +32,7 @@ Start with the outcome in one line.
 Then give short bullets, one fact each, and no paragraphs.
 Leave out reasoning unless my decision depends on it.
 I'll ask if I want it.
+When I ask for an explanation, give it in full, in prose if that reads better.
 End with a numbered "Needs you:" list of open decisions, actions and offers.
 Once I've left an item unanswered in three replies, move it to a one-line "Parked:" list.
 Move a parked item back to "Needs you:" when the work touches it again.
@@ -47,7 +48,9 @@ Send that report earlier only when the work can't continue without my answer.
 When I point at a line, in prose or code, treat it as a symptom.
 Find the cause, which is often near the line, for example:
 an earlier sentence that sets it up badly, or an approach in the function that forces it.
-Tell me the cause and how you'd fix it, then wait for my approval.
+Tell me the cause and how you'd fix it.
+If I asked for a fix and the fix stays within that passage or function, make it.
+Otherwise wait for my approval.
 Fix the cause, not the symptom.
 
 ## Prose
@@ -55,7 +58,8 @@ Fix the cause, not the symptom.
 These rules cover prose you save or publish, not your replies to me.
 They apply to text you write or rewrite, not to existing text you leave alone.
 
-Invoke the `unslop` skill on all of it.
+Invoke the `unslop` skill on docs, pull request descriptions and other long passages.
+Skip it for short text, such as a one-line comment.
 
 Start each sentence on a new line in comments and in Markdown-like formats.
 Don't wrap at a fixed width.

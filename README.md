@@ -140,9 +140,10 @@ Agents can invoke the other skills on their own.
 `unslop`, `grilling` and `handoff` are forks:
 
 - `unslop`: upstream disables model invocation, and this fork allows it.
-  `instructions.md` tells agents to run it on any prose they save or publish.
+  `instructions.md` tells agents to run it on docs, pull request descriptions and long passages.
 - `grilling`: this fork adds a rule for regulated codebases.
   A conflict with a requirement goes to you as a question, never into the code.
+  It also looks up simple facts directly, and uses a sub-agent only for a broad search.
 - `handoff`: this fork saves to `agent-ws/handoffs/` in the repo, not the OS temp directory.
   Each handoff tells its reader to move it to `agent-ws/handoffs/done/` once read.
   The fork also drops ADRs from the artifacts a handoff points to.
